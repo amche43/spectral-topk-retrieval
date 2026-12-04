@@ -1,0 +1,12 @@
+scene sceaux sample / available images 11 11
+shared CPU extraction/exhaustive matching seconds [9.169, 8.114]
+sceaux cosine pairs 11 verified 11 registered 7 of 11 points 3604 mean reprojection px 0.5457 models 2 mapping seconds 3.22 pass False official pose overlap and centre error pct median/p90 None
+sceaux heat4 pairs 11 verified 11 registered 11 of 11 points 2994 mean reprojection px 0.5914 models 1 mapping seconds 3.283 pass True official pose overlap and centre error pct median/p90 None
+sceaux heat64 pairs 11 verified 11 registered 11 of 11 points 2906 mean reprojection px 0.5677 models 1 mapping seconds 3.24 pass True official pose overlap and centre error pct median/p90 None
+sceaux cosine pairs 22 verified 22 registered 11 of 11 points 5012 mean reprojection px 0.6613 models 1 mapping seconds 4.135 pass True official pose overlap and centre error pct median/p90 None
+sceaux heat4 pairs 22 verified 22 registered 11 of 11 points 4589 mean reprojection px 0.6513 models 1 mapping seconds 4.183 pass True official pose overlap and centre error pct median/p90 None
+sceaux heat64 pairs 22 verified 22 registered 11 of 11 points 3762 mean reprojection px 0.6162 models 1 mapping seconds 3.364 pass True official pose overlap and centre error pct median/p90 None
+sceaux cosine pairs 44 verified 44 registered 11 of 11 points 5366 mean reprojection px 0.6798 models 1 mapping seconds 4.992 pass True official pose overlap and centre error pct median/p90 None
+sceaux heat4 pairs 44 verified 44 registered 11 of 11 points 5286 mean reprojection px 0.6758 models 1 mapping seconds 4.818 pass True official pose overlap and centre error pct median/p90 None
+sceaux heat64 pairs 44 verified 44 registered 11 of 11 points 5049 mean reprojection px 0.6635 models 1 mapping seconds 4.633 pass True official pose overlap and centre error pct median/p90 None
+sceaux exhaustive pairs 55 verified 55 registered 11 of 11 points 5398 mean reprojection px 0.6811 models 1 mapping seconds 5.085 pass True official pose overlap and centre error pct median/p90 None

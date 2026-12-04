@@ -1,0 +1,15 @@
+server {'title': 'qdrant - vector search engine', 'version': '1.20.3', 'commit': '0e7061a7ad2e0660ca7507ad154eb2e95e6f51c6'}
+roxford5k indexed / total vectors 4993 4993 collection load + indexing seconds 8.409
+extra graph and spectral preparation seconds 13.723
+roxford5k HNSW vs exact vector mean set overlap 0.998571 row-bound early returns 64 of 70 reranked set mismatches 0
+roxford5k Qdrant HNSW loopback ms p50/mean/p95 [2.312, 2.347, 2.924] annotated relevant fraction of raw top 10 0.73
+roxford5k Qdrant exhaustive loopback ms p50/mean/p95 [3.273, 3.399, 4.11] annotated relevant fraction of raw top 10 0.73
+roxford5k Qdrant + polynomial loopback ms p50/mean/p95 [4.821, 4.887, 5.561] annotated relevant fraction of raw top 10 0.61714
+roxford5k Qdrant + row bounds loopback ms p50/mean/p95 [2.676, 2.996, 5.738] annotated relevant fraction of raw top 10 0.61714
+rparis6k indexed / total vectors 6322 6322 collection load + indexing seconds 10.158
+extra graph and spectral preparation seconds 21.142
+rparis6k HNSW vs exact vector mean set overlap 0.998571 row-bound early returns 35 of 70 reranked set mismatches 0
+rparis6k Qdrant HNSW loopback ms p50/mean/p95 [2.296, 2.311, 2.808] annotated relevant fraction of raw top 10 0.97571
+rparis6k Qdrant exhaustive loopback ms p50/mean/p95 [3.784, 4.013, 5.187] annotated relevant fraction of raw top 10 0.97571
+rparis6k Qdrant + polynomial loopback ms p50/mean/p95 [5.46, 5.551, 6.608] annotated relevant fraction of raw top 10 0.93571
+rparis6k Qdrant + row bounds loopback ms p50/mean/p95 [5.011, 4.507, 6.96] annotated relevant fraction of raw top 10 0.93571

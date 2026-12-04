@@ -1,0 +1,6 @@
+roxford5k seed count 5 queries with changed top-ten set rows r=96/192 and columns t=16/64 [[37, 10], [27, 0]]
+roxford5k seed count 10 queries with changed top-ten set rows r=96/192 and columns t=16/64 [[38, 8], [26, 0]]
+roxford5k seed count 20 queries with changed top-ten set rows r=96/192 and columns t=16/64 [[36, 8], [23, 0]]
+rparis6k seed count 5 queries with changed top-ten set rows r=96/192 and columns t=16/64 [[47, 6], [46, 0]]
+rparis6k seed count 10 queries with changed top-ten set rows r=96/192 and columns t=16/64 [[49, 6], [47, 0]]
+rparis6k seed count 20 queries with changed top-ten set rows r=96/192 and columns t=16/64 [[46, 5], [44, 0]]

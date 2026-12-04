@@ -1,0 +1,16 @@
+roxford5k 192 offline eigen basis(385) ms 5016.31 LDL ms 3605.0 verified inertia 192 first omitted spectral lower bound 0.13849469 smallest abs LDL block eigenvalue 0.0096 basis MiB 7.31
+roxford5k 192 polynomial baseline median ms and steps 2.5469 32.0
+roxford5k 192 0 pass 37 of 70 median gap 2.534e-05 median bound 1.173e-05 end-to-end median/mean/p95 ms [0.6688, 1.7722, 3.828] passes / fallback median ms [0.3987, 3.321] wrong accepted or fallback 0
+roxford5k 192 4 pass 52 of 70 median gap 2.534e-05 median bound 4.893e-06 end-to-end median/mean/p95 ms [0.7937, 1.5701, 4.1324] passes / fallback median ms [0.7595, 3.9376] wrong accepted or fallback 0
+roxford5k 384 offline eigen basis(385) ms 5016.31 LDL ms 3683.31 verified inertia 384 first omitted spectral lower bound 0.32172986 smallest abs LDL block eigenvalue 0.0042 basis MiB 14.63
+roxford5k 384 polynomial baseline median ms and steps 2.517 32.0
+roxford5k 384 0 pass 70 of 70 median gap 2.534e-05 median bound 3.813e-09 end-to-end median/mean/p95 ms [0.5863, 0.6794, 1.2403] passes / fallback median ms [0.5863, None] wrong accepted or fallback 0
+roxford5k 384 4 pass 70 of 70 median gap 2.534e-05 median bound 3.759e-09 end-to-end median/mean/p95 ms [0.9227, 1.0222, 1.5832] passes / fallback median ms [0.9227, None] wrong accepted or fallback 0
+rparis6k 192 offline eigen basis(385) ms 5181.13 LDL ms 6297.28 verified inertia 192 first omitted spectral lower bound 0.09456402 smallest abs LDL block eigenvalue 0.0024 basis MiB 9.26
+rparis6k 192 polynomial baseline median ms and steps 3.0849 32.0
+rparis6k 192 0 pass 0 of 70 median gap 9.985e-05 median bound 0.001368 end-to-end median/mean/p95 ms [3.7152, 3.7116, 4.2097] passes / fallback median ms [None, 3.7152] wrong accepted or fallback 0
+rparis6k 192 4 pass 8 of 70 median gap 9.985e-05 median bound 0.000512 end-to-end median/mean/p95 ms [4.1634, 3.8642, 4.6673] passes / fallback median ms [1.0496, 4.216] wrong accepted or fallback 0
+rparis6k 384 offline eigen basis(385) ms 5181.13 LDL ms 6249.92 verified inertia 384 first omitted spectral lower bound 0.24453755 smallest abs LDL block eigenvalue 0.0024 basis MiB 18.52
+rparis6k 384 polynomial baseline median ms and steps 3.1555 32.0
+rparis6k 384 0 pass 70 of 70 median gap 9.835e-05 median bound 1.123e-07 end-to-end median/mean/p95 ms [0.9381, 0.9427, 1.2927] passes / fallback median ms [0.9381, None] wrong accepted or fallback 0
+rparis6k 384 4 pass 70 of 70 median gap 9.835e-05 median bound 5.388e-08 end-to-end median/mean/p95 ms [1.2896, 1.3691, 1.9621] passes / fallback median ms [1.2896, None] wrong accepted or fallback 0

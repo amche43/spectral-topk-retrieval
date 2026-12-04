@@ -1,0 +1,31 @@
+pycolmap 4.2.1
+reference feature relative RMSE 0.0 5.610948846879182e-06
+overlap control anchor P1180218.JPG views 16 min relative co-visibility 0.167
+scene south-building sample / available images 16 128
+shared CPU extraction/exhaustive matching seconds [14.26, 11.813]
+south-building cosine pairs 16 verified 16 registered 14 of 16 points 4479 mean reprojection px 0.6195 models 1 mapping seconds 3.852 pass False official pose overlap and centre error pct median/p90 [14, 0.0352, 0.0665]
+south-building heat4 pairs 16 verified 16 registered 14 of 16 points 3984 mean reprojection px 0.6104 models 1 mapping seconds 3.587 pass False official pose overlap and centre error pct median/p90 [14, 0.0328, 0.0796]
+south-building heat64 pairs 16 verified 16 registered 14 of 16 points 2926 mean reprojection px 0.6011 models 1 mapping seconds 3.143 pass False official pose overlap and centre error pct median/p90 [14, 0.0426, 0.0681]
+south-building cosine pairs 32 verified 32 registered 16 of 16 points 5300 mean reprojection px 0.6908 models 1 mapping seconds 5.024 pass True official pose overlap and centre error pct median/p90 [16, 0.0334, 0.0804]
+south-building heat4 pairs 32 verified 32 registered 16 of 16 points 4939 mean reprojection px 0.6609 models 1 mapping seconds 4.563 pass True official pose overlap and centre error pct median/p90 [16, 0.0298, 0.068]
+south-building heat64 pairs 32 verified 31 registered 15 of 16 points 3590 mean reprojection px 0.633 models 1 mapping seconds 4.046 pass True official pose overlap and centre error pct median/p90 [15, 0.0337, 0.0706]
+south-building cosine pairs 64 verified 64 registered 16 of 16 points 5889 mean reprojection px 0.7128 models 1 mapping seconds 6.053 pass True official pose overlap and centre error pct median/p90 [16, 0.0321, 0.0751]
+south-building heat4 pairs 64 verified 64 registered 16 of 16 points 5792 mean reprojection px 0.7148 models 1 mapping seconds 5.728 pass True official pose overlap and centre error pct median/p90 [16, 0.0322, 0.0791]
+south-building heat64 pairs 64 verified 63 registered 16 of 16 points 4836 mean reprojection px 0.6775 models 1 mapping seconds 5.194 pass True official pose overlap and centre error pct median/p90 [16, 0.0307, 0.0725]
+south-building exhaustive pairs 120 verified 116 registered 16 of 16 points 6096 mean reprojection px 0.7272 models 1 mapping seconds 6.068 pass True official pose overlap and centre error pct median/p90 [16, 0.0345, 0.0812]
+overlap control anchor IMG_2389.JPG views 16 min relative co-visibility 0.257
+scene gerrard-hall sample / available images 16 100
+shared CPU extraction/exhaustive matching seconds [14.863, 13.026]
+gerrard-hall cosine pairs 16 verified 16 registered 14 of 16 points 6937 mean reprojection px 1.0015 models 1 mapping seconds 9.043 pass False official pose overlap and centre error pct median/p90 [14, 0.0821, 0.1856]
+gerrard-hall heat4 pairs 16 verified 16 registered 14 of 16 points 4751 mean reprojection px 0.9228 models 1 mapping seconds 6.964 pass False official pose overlap and centre error pct median/p90 [14, 0.0737, 0.1407]
+gerrard-hall heat64 pairs 16 verified 16 registered 14 of 16 points 3155 mean reprojection px 1.0015 models 1 mapping seconds 6.642 pass False official pose overlap and centre error pct median/p90 [14, 0.068, 0.1469]
+gerrard-hall cosine pairs 32 verified 32 registered 16 of 16 points 7145 mean reprojection px 1.048 models 1 mapping seconds 10.67 pass True official pose overlap and centre error pct median/p90 [16, 0.0703, 0.1266]
+gerrard-hall heat4 pairs 32 verified 32 registered 16 of 16 points 6337 mean reprojection px 0.9949 models 1 mapping seconds 8.266 pass True official pose overlap and centre error pct median/p90 [16, 0.0814, 0.12]
+gerrard-hall heat64 pairs 32 verified 32 registered 16 of 16 points 4110 mean reprojection px 1.0872 models 1 mapping seconds 8.882 pass True official pose overlap and centre error pct median/p90 [16, 0.0749, 0.1404]
+gerrard-hall cosine pairs 64 verified 64 registered 16 of 16 points 7862 mean reprojection px 1.1572 models 1 mapping seconds 12.564 pass True official pose overlap and centre error pct median/p90 [16, 0.0649, 0.1266]
+gerrard-hall heat4 pairs 64 verified 64 registered 16 of 16 points 7454 mean reprojection px 1.1344 models 1 mapping seconds 11.779 pass True official pose overlap and centre error pct median/p90 [16, 0.0587, 0.1195]
+gerrard-hall heat64 pairs 64 verified 64 registered 16 of 16 points 6826 mean reprojection px 1.1451 models 1 mapping seconds 10.776 pass True official pose overlap and centre error pct median/p90 [16, 0.0596, 0.1403]
+gerrard-hall exhaustive pairs 120 verified 120 registered 16 of 16 points 8685 mean reprojection px 1.1904 models 1 mapping seconds 14.349 pass True official pose overlap and centre error pct median/p90 [16, 0.0578, 0.1128]
+AGGREGATE cosine successful scene/budget combinations 4 of 6 average registered fraction 0.9583
+AGGREGATE heat4 successful scene/budget combinations 4 of 6 average registered fraction 0.9583
+AGGREGATE heat64 successful scene/budget combinations 4 of 6 average registered fraction 0.9479

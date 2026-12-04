@@ -1,0 +1,88 @@
+\chapter{逐图谱残差上界}
+
+\section{保留块与遗漏块}
+
+设 $U$ 由 $r$ 个数值谱方向组成，满足标准正交条件，$\Lambda$ 是保留的非负特征值对角矩阵。定义投影 $P=UU\tr$、补投影 $Q=I-P$ 及分块算子
+\begin{equation}
+ L_0=U\Lambda U\tr+QLQ,\qquad
+ \rho=2\norm{LU-U\Lambda}_{\mathrm F}.
+ \label{eq:surrogate}
+\end{equation}
+$L_0$ 的两个子空间相互解耦。原拉普拉斯与 $L_0$ 的差包含保留块内的 Ritz 误差，以及保留块与遗漏块的耦合。令 $R=LU-U\Lambda$。前者范数至多 $\norm{U\tr R}_2$，后者在正交分块基表示为一对互为转置的非对角块，其整体范数是 $\norm{QR}_2$。因此 $\norm{L-L_0}_2\le\rho$。在 $U$ 是精确特征基时，$R=0$。
+
+对双精度求得的基，仅观察计算所得第 $r+1$ 个近似特征值，不能确认排序中没有漏掉更小的方向。设分隔值 $\theta$ 位于第 $r$ 和第 $r+1$ 个近似特征值之间。离线以对称带主元的 LDL 分解估计 $L-\theta I$ 的惯性，按 $1\times1$ 或 $2\times2$ 对角块统计负特征值个数。若数值检查得到 $r$ 个负值，且保留的特征值全部小于 $\theta-\rho$，则在实数算术和正确惯性条件下，借助 Weyl 扰动关系可将 $\theta-\rho$ 作为 $L_0$ 遗漏块的谱下界\cite{golub}. 证明如下。$L$ 的第 $r+1$ 个特征值高于 $\theta$，所以 $L_0$ 的第 $r+1$ 个特征值至少为 $\theta-\rho$。保留块本身已有 $r$ 个低于这一值的特征值，故其余较小的方向不可能藏在遗漏块中。实现再减去微小余量，取 $0<\ell<2$。
+
+$L$ 和 $L_0$ 均为半正定矩阵。矩阵指数的积分恒等式给出
+\begin{equation}
+ e^{-tL}-e^{-tL_0}
+ =-\int_0^t e^{-(t-u)L}(L-L_0)e^{-uL_0}\,\mathrm du.
+ \label{eq:duhamel}
+\end{equation}
+两侧指数均为二范数压缩，因此 $\norm{e^{-tL}-e^{-tL_0}}_2\le t\rho$\cite{higham}. 此项覆盖将实际图算子替换成解耦算子的代价。对于任意节点 $i$，有
+\begin{equation}
+ |s_i-\widehat{s}_i|
+ \le |e_i\tr e^{-tL_0}Qq|+t\rho\norm{q}_2,
+ \label{eq:split-error}
+\end{equation}
+其中 $e_i$ 为第 $i$ 个标准基向量。第一项来自未缓存的谱成分。
+
+\section{节点敏感度及其计算}
+
+直接由遗漏块的谱下界可得统一误差半径
+\begin{equation}
+ B=e^{-t\ell}\norm{Qq}_2+t\rho\norm{q}_2.
+ \label{eq:uniform-bound}
+\end{equation}
+该界将相同的最坏情形分配给所有节点。对图库中大部分低敏感图片，这种分配可能高估其分数波动。本文把一段可离线计算的谱衰减吸收到节点系数中，查询时只需要缩放该系数。
+
+令 $\gamma=1+\ell/2$，$M=\gamma I-L/2$，$M_0=\gamma I-L_0/2$。对遗漏块内 $\lambda\in[\ell,2]$，记 $d=\lambda-\ell$。函数 $-\log(1-d/2)$ 在 $[0,2-\ell]$ 上凸且在原点为零，因此不高于该区间端点的割线。只要整数 $h$ 满足
+\begin{equation}
+ h\log(2/\ell)\le t(2-\ell),
+ \label{eq:step-condition}
+\end{equation}
+就有
+\begin{equation}
+ e^{-t(\lambda-\ell)}
+ \le \bigl(1-(\lambda-\ell)/2\bigr)^h.
+ \label{eq:majorant}
+\end{equation}
+由谱演算，遗漏子空间上的热核可写为 $e^{-tL_0}Q=e^{-t\ell}M_0^h C Q$，其中 $C$ 是仅作用于遗漏子空间的对称压缩算子，满足 $\norm{CQ}_2\le1$。于是
+\begin{equation}
+ |e_i\tr e^{-tL_0}Qq|
+ \le e^{-t\ell}\norm{M_0^hQe_i}_2\norm{Qq}_2.
+ \label{eq:factor-bound}
+\end{equation}
+式 \eqref{eq:factor-bound} 把每张图的系数与查询残差分离。在线不必对每张图重新做扩散。
+
+$M$ 继承 $L$ 的稀疏结构。采用 $M$ 替代 $M_0$ 进行离线计算时，利用幂差的望远镜展开得到
+\begin{equation}
+ \norm{M^h-M_0^h}_2
+ \le \frac{h}{2}\gamma^{h-1}\rho=:\delta_h.
+ \label{eq:power-error}
+\end{equation}
+这是因为两矩阵的二范数均不超过 $\gamma$，且 $\norm{M-M_0}_2\le\rho/2$。最终逐图误差半径可取
+\begin{equation}
+ b_i=e^{-t\ell}\bigl(\norm{M^hQe_i}_2+\delta_h\bigr)\norm{Qq}_2
+   +t\rho\norm{q}_2+\varepsilon_{\rm num}.
+ \label{eq:row-bound}
+\end{equation}
+$\varepsilon_{\rm num}$ 表示实现采用的额外正余量，在实数推导中可置零。式 \eqref{eq:row-bound} 使用的是范数上界。因此，即使某图片的误差上界较大，只要其近似分数离边界足够远，仍然不妨碍提前停止。统一界使用相同离线系数的最大值，丢失了这种区分。
+
+\section{前十集合判定与回退}
+
+式 \eqref{eq:separation} 的充分性来自区间分离。对任意 $i\in C$ 和 $j\notin C$，都有
+\[
+ s_i\ge\widehat{s}_i-b_i>\widehat{s}_j+b_j\ge s_j.
+\]
+因此全部名单内候选都领先于名单外候选，集合一致。若式 \eqref{eq:separation} 不成立，区间法无法确认这次排序；仍可由回退求出前十。核验流程如下。
+
+\begin{enumerate}
+\item 用缓存 $U$、$\Lambda$ 计算近似分数，提取当前前十编号集合。
+\item 计算 $\norm{Qq}_2$。在标准正交条件下，利用 $\norm{q}_2^2-\norm{U\tr q}_2^2$ 恢复其平方，避免在线生成完整残差向量。
+\item 根据式 \eqref{eq:row-bound} 生成各图片误差半径，以式 \eqref{eq:separation} 决定是否提前返回。
+\item 未通过时使用切比雪夫递推。根据系数余项对分数建立统一二范数界，检查第十与第十一名分差。极近的分数使停止条件更严格。
+\end{enumerate}
+
+切比雪夫递推以 $S$ 为算子，$T_0(S)q=q$、$T_1(S)q=Sq$，并使用 $T_{j+1}(S)q=2ST_j(S)q-T_{j-1}(S)q$。热核展开的系数来自修正贝塞尔函数，谱区间在 $[-1,1]$ 内时有 $\norm{T_j(S)}_2\le1$\cite{shuman2011,dlmf}. 若二范数误差上界为 $B_m$，第十与第十一名的分差大于 $\sqrt{2}B_m$ 时，名单内外的两两差值均可确认，因为 $\norm{e_i-e_j}_2=\sqrt 2$。此切比雪夫基线本身也具备提前停算能力。
+
+本文的实数结论以正确的惯性、正交性和谱下界为条件。实验实现采用双精度分解、正交性与谱残差检查、主元分离检查和额外余量。额外余量没有经过区间算术证明。结果中所述一致性来自独立高精度参考的逐查询核对。出现真实并列或误差接近机器精度时，需要明确并列规则，严格区间无法独自决定顺序。

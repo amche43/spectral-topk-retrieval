@@ -1,0 +1,28 @@
+\appendix
+\chapter{复现实验和数据来源}
+
+\section{数据与软件目录}
+
+项目中保留主实验和补充实验的完整文本记录。公开作者发布的图库描述子和标注通过独立下载入口取得。第三方图片、模型权重与数据库二进制由相应发布方提供，源文件的版本与下载地址见项目复现说明。训练或提取完整 RevisitOP 描述子并非复现本论文的必要步骤，因为评测直接读取作者发布的结果。
+
+\begin{table}[htbp]
+\centering
+\caption{主要脚本与论文实验的对应关系}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.48\linewidth}X}
+\toprule
+入口 & 输出与用途\\
+\midrule
+\code{graph_fetch_revisitop.py} & 获取官方描述子和标注，按字节段校验公开源。\\
+\code{graph_retrieval_shift_audit.py} & 对比不同扩散时间、逐查询求解与离线复用。\\
+\code{graph_retrieval_adaptive_audit.py} & 尺度选择、统一界、逐图界和截断误差测试。\\
+\code{graph_qdrant_system_audit.py} & 运行临时本机 Qdrant，测量并核验完整向量请求。\\
+\code{graph_sfm_pair_audit.py} & 固定配对预算下的稀疏重建及共视补测。\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{复核顺序}
+
+核心复现从无数据的小型数值测试开始。该测试将稀疏图热评分与直接计算的矩阵指数比较，再验证逐图误差半径和提前终止行为。真实数据复现应先确认余弦排序得到论文所列官方参考，再运行固定缓存的逐图误差界实验。若目标输出不匹配，应先检查数据文件哈希、图库向量归一化及图构建参数。服务层测试要求独立 Qdrant 版本可运行，其索引配置、输入和输出边界由测试代码记录。各机型复测的毫秒值可能变化，名单集合一致与否可以直接核对。
+
+论文正文、代码整理和文字编辑使用了生成式人工智能辅助。论文所报告的实验数字可追溯到随项目提供的程序日志。

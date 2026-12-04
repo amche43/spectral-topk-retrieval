@@ -1,0 +1,15 @@
+\chapter*{摘\quad 要}
+\addcontentsline{toc}{chapter}{摘要}
+图像检索使用图扩散重排时，需要在给定相似图上反复计算随查询变化的分数。离线缓存低频谱方向能够减少在线计算，但谱截断误差可能使前十名边界附近的候选交换位置。统一误差半径便于核验，却容易被少数误差敏感节点限制。本文研究固定谱缓存预算下的前十集合核验问题，提出逐图谱残差上界。方法用移位逆迭代构造离线子空间，利用遗漏谱的下界和稀疏矩阵多项式估计节点敏感度，再以查询在缓存子空间外的残差范数缩放各节点误差区间。名单内分数下界与名单外分数上界严格分离时直接返回，否则转入切比雪夫计算。推导区分实数算术中的判定条件和双精度实现中的数值核验。
+
+实验使用 Revisited Oxford 与 Revisited Paris 官方发布的 GeM 描述子和标注，共 140 条查询。在缓存 192 个谱方向、固定扩散时间为 64 的条件下，逐图上界使牛津与巴黎可提前返回的查询分别从 44 条和 0 条增加到 64 条和 35 条，两个图库最终输出的前十集合均与高精度参考一致。在本机 Qdrant 1.20.3 上，包含向量召回和重排的平均请求耗时分别从 5.25 毫秒和 5.54 毫秒降到 3.23 毫秒和 4.48 毫秒。该计时以已生成的查询向量为输入，巴黎的 95 百分位延迟由 6.45 毫秒升到 6.84 毫秒。COLMAP 补充实验在城堡的小配对预算条件下观测到注册覆盖率改善，另两个场景未稳定复现。结果支持该方法在长期复用、缓存受限、需要保持指定扩散名单的图库中降低平均在线开销。
+
+\noindent\textbf{关键词}\quad 图像检索\quad 图热扩散\quad 移位逆\quad 谱残差\quad 前十集合
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Graph diffusion can rerank image retrieval results by using relationships between gallery images. Repeated evaluation of the diffusion operator adds query-time work. A low-rank spectral cache reduces this work, but the omitted spectral terms can exchange candidates near the top-ten boundary. This thesis develops an image-specific residual bound for checking top-ten membership with a fixed cache budget. An offline shift-invert eigensolver computes the retained subspace. A spectral floor for the omitted block and a sparse matrix polynomial provide a reusable error factor for each image. Query-dependent error intervals are obtained by scaling these factors with the norm of the unresolved query component. The cached result is accepted when the intervals separate the selected images from the others. The remaining cases are evaluated by a Chebyshev fallback.
+
+The experiments use the official GeM descriptors and relevance annotations of Revisited Oxford and Revisited Paris, covering 140 queries. With 192 cached directions and a fixed diffusion time of 64, image-specific bounds raised the number of early returns from 44 to 64 on Oxford and from 0 to 35 on Paris. Every returned top-ten set agreed with a high-accuracy reference. In a local Qdrant 1.20.3 deployment, mean request latency for retrieval and reranking decreased from 5.25 to 3.23 ms on Oxford and from 5.54 to 4.48 ms on Paris. Image encoding was outside the timed path. The Paris 95th-percentile latency increased from 6.45 to 6.84 ms. A complementary COLMAP experiment found an improvement under a small pair budget in one castle scene, with no consistent effect in two additional scenes. The results identify a practical operating point for stable galleries with limited spectral-cache capacity and a fixed diffusion scoring contract.
+
+\noindent\textbf{Keywords}\quad image retrieval; graph heat diffusion; shift-invert; spectral residual; top-ten membership

@@ -1,0 +1,12 @@
+roxford5k row-bound offline basis/LDL/row norms ms [2718.937, 4152.115, 6347.366] min pivot 0.0096 basis MiB 7.314 row norms KiB 39.01 certificate attenuation min/median/max [0.0, 0.0315, 0.53853]
+roxford5k poly accepted None total 70 wrong 0 online median / mean / p95 ms [2.4951, 2.5073, 3.1004]
+roxford5k global accepted 37 total 70 wrong 0 online median / mean / p95 ms [0.3696, 1.5906, 3.517]
+roxford5k global-cached-max accepted 44 total 70 wrong 0 online median / mean / p95 ms [0.3974, 1.3885, 3.5314]
+roxford5k row accepted 64 total 70 wrong 0 online median / mean / p95 ms [0.3224, 0.5939, 3.2942]
+roxford5k row-bound break-even queries 6909
+rparis6k row-bound offline basis/LDL/row norms ms [2451.474, 6571.893, 10224.046] min pivot 0.00236 basis MiB 9.261 row norms KiB 49.39 certificate attenuation min/median/max [0.0, 0.03327, 0.58463]
+rparis6k poly accepted None total 70 wrong 0 online median / mean / p95 ms [3.1283, 3.1609, 3.7178]
+rparis6k global accepted 0 total 70 wrong 0 online median / mean / p95 ms [3.5822, 3.6195, 4.1733]
+rparis6k global-cached-max accepted 0 total 70 wrong 0 online median / mean / p95 ms [3.6506, 3.7192, 4.4829]
+rparis6k row accepted 35 total 70 wrong 0 online median / mean / p95 ms [2.0411, 2.2054, 4.4582]
+rparis6k row-bound break-even queries 20146

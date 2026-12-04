@@ -1,0 +1,17 @@
+level,gallery,method,queries,early_queries,mismatches,p50_ms,mean_ms,p95_ms,raw_top10_relevance
+reranking,roxford5k,poly,70,,0,2.4951,2.5073,3.1004,
+reranking,roxford5k,global,70,37,0,0.3696,1.5906,3.517,
+reranking,roxford5k,global-cached-max,70,44,0,0.3974,1.3885,3.5314,
+reranking,roxford5k,row,70,64,0,0.3224,0.5939,3.2942,
+reranking,rparis6k,poly,70,,0,3.1283,3.1609,3.7178,
+reranking,rparis6k,global,70,0,0,3.5822,3.6195,4.1733,
+reranking,rparis6k,global-cached-max,70,0,0,3.6506,3.7192,4.4829,
+reranking,rparis6k,row,70,35,0,2.0411,2.2054,4.4582,
+qdrant,roxford5k,Qdrant HNSW,70,,,2.439,2.556,3.232,0.73
+qdrant,roxford5k,Qdrant exhaustive,70,,,3.533,3.619,4.418,0.73
+qdrant,roxford5k,Qdrant + polynomial,70,,,5.246,5.253,6.167,0.61714
+qdrant,roxford5k,Qdrant + row bounds,70,,,3.054,3.226,5.985,0.61714
+qdrant,rparis6k,Qdrant HNSW,70,,,2.218,2.279,2.93,0.97571
+qdrant,rparis6k,Qdrant exhaustive,70,,,3.918,3.995,5.117,0.97571
+qdrant,rparis6k,Qdrant + polynomial,70,,,5.419,5.537,6.452,0.93571
+qdrant,rparis6k,Qdrant + row bounds,70,,,4.75,4.478,6.844,0.93571

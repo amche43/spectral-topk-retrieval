@@ -1,0 +1,15 @@
+.graph_revisitop/
+.graph_qdrant/
+.graph_sfm/
+.graph_colmap/
+.local-fonts/
+.venv/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.part
+.DS_Store

@@ -1,0 +1,46 @@
+roxford5k cosine mAP medium/hard [64.666, 38.466] P@10 medium/hard [73.714, 40.857]
+roxford5k images 4993 queries 70 nnz 77730 isolates 28 components 35 build ms 1147.38 query cosine and seed median ms 1.1071
+roxford5k shared 32 offline ms 1205.596 basis MiB 1.219 last retained eigenvalue 0.013969
+roxford5k shared-bench 32 16.0 spectral solve and sort median ms 0.3293 hard mAP 16.9557 mean abs AP deviation pp 13.0009 top10 overlap 0.55429 break-even queries estimate 1100
+roxford5k shared-bench 32 16.0 cheb solve and sort median ms 1.4254 hard mAP 29.1731 mean abs AP deviation pp 0.0046 top10 overlap 0.99857 break-even queries estimate None
+roxford5k shared-bench 32 64.0 spectral solve and sort median ms 0.3521 hard mAP 17.5226 mean abs AP deviation pp 5.5513 top10 overlap 0.74 break-even queries estimate 502
+roxford5k shared-bench 32 64.0 cheb solve and sort median ms 2.7578 hard mAP 22.5652 mean abs AP deviation pp 0.0038 top10 overlap 0.99714 break-even queries estimate None
+roxford5k shared-bench 32 256.0 spectral solve and sort median ms 0.352 hard mAP 15.3127 mean abs AP deviation pp 1.0708 top10 overlap 0.98286 break-even queries estimate 254
+roxford5k shared-bench 32 256.0 cheb solve and sort median ms 5.1083 hard mAP 16.1546 mean abs AP deviation pp 0.006 top10 overlap 0.99857 break-even queries estimate None
+roxford5k shared 96 offline ms 1842.065 basis MiB 3.657 last retained eigenvalue 0.05271
+roxford5k shared-bench 96 16.0 spectral solve and sort median ms 0.373 hard mAP 24.6885 mean abs AP deviation pp 4.8664 top10 overlap 0.75857 break-even queries estimate 1781
+roxford5k shared-bench 96 16.0 cheb solve and sort median ms 1.4078 hard mAP 29.1731 mean abs AP deviation pp 0.0046 top10 overlap 0.99857 break-even queries estimate None
+roxford5k shared-bench 96 64.0 spectral solve and sort median ms 0.4345 hard mAP 22.2421 mean abs AP deviation pp 0.5309 top10 overlap 0.97714 break-even queries estimate 785
+roxford5k shared-bench 96 64.0 cheb solve and sort median ms 2.7836 hard mAP 22.5652 mean abs AP deviation pp 0.0038 top10 overlap 0.99714 break-even queries estimate None
+roxford5k shared-bench 96 256.0 spectral solve and sort median ms 0.4536 hard mAP 16.2952 mean abs AP deviation pp 0.1379 top10 overlap 1.0 break-even queries estimate 387
+roxford5k shared-bench 96 256.0 cheb solve and sort median ms 5.2225 hard mAP 16.1546 mean abs AP deviation pp 0.006 top10 overlap 0.99857 break-even queries estimate None
+roxford5k shared 192 offline ms 3007.782 basis MiB 7.314 last retained eigenvalue 0.138132
+roxford5k shared-bench 192 16.0 spectral solve and sort median ms 0.6194 hard mAP 28.129 mean abs AP deviation pp 1.5485 top10 overlap 0.92 break-even queries estimate 3561
+roxford5k shared-bench 192 16.0 cheb solve and sort median ms 1.4641 hard mAP 29.1731 mean abs AP deviation pp 0.0046 top10 overlap 0.99857 break-even queries estimate None
+roxford5k shared-bench 192 64.0 spectral solve and sort median ms 0.5973 hard mAP 22.5681 mean abs AP deviation pp 0.0047 top10 overlap 1.0 break-even queries estimate 1342
+roxford5k shared-bench 192 64.0 cheb solve and sort median ms 2.8402 hard mAP 22.5652 mean abs AP deviation pp 0.0038 top10 overlap 0.99714 break-even queries estimate None
+roxford5k shared-bench 192 256.0 spectral solve and sort median ms 0.5792 hard mAP 16.1754 mean abs AP deviation pp 0.018 top10 overlap 1.0 break-even queries estimate 644
+roxford5k shared-bench 192 256.0 cheb solve and sort median ms 5.2522 hard mAP 16.1546 mean abs AP deviation pp 0.006 top10 overlap 0.99857 break-even queries estimate None
+rparis6k cosine mAP medium/hard [77.199, 56.315] P@10 medium/hard [98.143, 89.143]
+rparis6k images 6322 queries 70 nnz 99144 isolates 83 components 93 build ms 1821.496 query cosine and seed median ms 1.6714
+rparis6k shared 32 offline ms 1072.242 basis MiB 1.543 last retained eigenvalue 0.009021
+rparis6k shared-bench 32 16.0 spectral solve and sort median ms 0.4339 hard mAP 70.1633 mean abs AP deviation pp 11.3195 top10 overlap 0.5 break-even queries estimate 779
+rparis6k shared-bench 32 16.0 cheb solve and sort median ms 1.812 hard mAP 76.9363 mean abs AP deviation pp 0.0115 top10 overlap 0.99857 break-even queries estimate None
+rparis6k shared-bench 32 64.0 spectral solve and sort median ms 0.456 hard mAP 72.9569 mean abs AP deviation pp 5.6562 top10 overlap 0.7 break-even queries estimate 346
+rparis6k shared-bench 32 64.0 cheb solve and sort median ms 3.5616 hard mAP 77.0873 mean abs AP deviation pp 0.0064 top10 overlap 1.0 break-even queries estimate None
+rparis6k shared-bench 32 256.0 spectral solve and sort median ms 0.4675 hard mAP 71.5637 mean abs AP deviation pp 1.9313 top10 overlap 0.93714 break-even queries estimate 173
+rparis6k shared-bench 32 256.0 cheb solve and sort median ms 6.689 hard mAP 71.9967 mean abs AP deviation pp 0.0052 top10 overlap 1.0 break-even queries estimate None
+rparis6k shared 96 offline ms 1558.724 basis MiB 4.63 last retained eigenvalue 0.039446
+rparis6k shared-bench 96 16.0 spectral solve and sort median ms 0.4771 hard mAP 66.5632 mean abs AP deviation pp 11.3228 top10 overlap 0.72143 break-even queries estimate 1192
+rparis6k shared-bench 96 16.0 cheb solve and sort median ms 1.7854 hard mAP 76.9363 mean abs AP deviation pp 0.0115 top10 overlap 0.99857 break-even queries estimate None
+rparis6k shared-bench 96 64.0 spectral solve and sort median ms 0.5737 hard mAP 77.0306 mean abs AP deviation pp 0.2618 top10 overlap 0.99 break-even queries estimate 527
+rparis6k shared-bench 96 64.0 cheb solve and sort median ms 3.5349 hard mAP 77.0873 mean abs AP deviation pp 0.0064 top10 overlap 1.0 break-even queries estimate None
+rparis6k shared-bench 96 256.0 spectral solve and sort median ms 0.5572 hard mAP 71.9938 mean abs AP deviation pp 0.0002 top10 overlap 1.0 break-even queries estimate 262
+rparis6k shared-bench 96 256.0 cheb solve and sort median ms 6.5098 hard mAP 71.9967 mean abs AP deviation pp 0.0052 top10 overlap 1.0 break-even queries estimate None
+rparis6k shared 192 offline ms 2850.892 basis MiB 9.261 last retained eigenvalue 0.094178
+rparis6k shared-bench 192 16.0 spectral solve and sort median ms 0.7185 hard mAP 72.5481 mean abs AP deviation pp 4.878 top10 overlap 0.83857 break-even queries estimate 2617
+rparis6k shared-bench 192 16.0 cheb solve and sort median ms 1.808 hard mAP 76.9363 mean abs AP deviation pp 0.0115 top10 overlap 0.99857 break-even queries estimate None
+rparis6k shared-bench 192 64.0 spectral solve and sort median ms 0.6293 hard mAP 77.0913 mean abs AP deviation pp 0.0077 top10 overlap 1.0 break-even queries estimate 1003
+rparis6k shared-bench 192 64.0 cheb solve and sort median ms 3.4726 hard mAP 77.0873 mean abs AP deviation pp 0.0064 top10 overlap 1.0 break-even queries estimate None
+rparis6k shared-bench 192 256.0 spectral solve and sort median ms 0.7129 hard mAP 71.9937 mean abs AP deviation pp 0.0001 top10 overlap 1.0 break-even queries estimate 487
+rparis6k shared-bench 192 256.0 cheb solve and sort median ms 6.5705 hard mAP 71.9967 mean abs AP deviation pp 0.0052 top10 overlap 1.0 break-even queries estimate None
