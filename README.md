@@ -1,0 +1,49 @@
+# 基于谱残差核验的图像检索加速
+
+Accelerating Image Retrieval via Spectral Residual Verification
+
+面向固定图库的图热扩散重排原型。先用离线移位逆得到低频谱缓存，再用逐图残差上界核验前十集合。名单内的最低分下界大于名单外的最高分上界时直接返回，其余查询走切比雪夫回退。
+
+[中文论文 PDF](paper/thesis.pdf) · [LaTeX 源码](paper/main.tex) · [实验原始记录](results/) · [复现和数据来源](REPRODUCIBILITY.md)
+
+## 核心结果
+
+Revisited Oxford 与 Revisited Paris 各 70 条查询，192 维缓存，固定扩散时间为 64。逐图界与统一界使用同一离线信息。
+
+| 对照 | 牛津 | 巴黎 |
+|---|---:|---:|
+| 使用最大逐图系数的统一界，提前返回 | 44/70 | 0/70 |
+| 逐图误差界，提前返回 | **64/70** | **35/70** |
+| Qdrant + 切比雪夫重排，平均时延 | 5.253 ms | 5.537 ms |
+| Qdrant + 逐图核验，平均时延 | **3.226 ms** | **4.478 ms** |
+
+140 条查询的最终前十集合均与高精度热扩散参考一致。Qdrant 测试从缓存的图像向量开始，包含本机 HTTP、召回和重排。原生 HNSW 时延分别为 2.556 ms 和 2.279 ms，采用直接向量近邻评分。巴黎逐图核验的 P95 为 6.844 ms，高于切比雪夫对照的 6.452 ms。结论范围是指定图扩散评分下的前十集合，集合内顺序及人工相关性属于其他指标。
+
+论文表格采用首次记录的数值。发布前用仓库代码重新运行逐图界和 Qdrant 对测，提前返回数和前十集合一致性均复现，耗时有波动。两次运行可在 [实验记录](results/) 中对照。
+
+## 快速运行
+
+使用 Python 3.12。从仓库根目录执行。
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python graph_fetch_revisitop.py
+python graph_retrieval_adaptive_audit.py row-bound
+```
+
+Qdrant 与 COLMAP 复现依赖第三方软件或公开素材，版本、下载地址和命令见 [复现说明](REPRODUCIBILITY.md)。分钟级离线依赖和毫秒级在线指标应分别报告。原始记录中除系统实验外，其余时延以脚本所列的计算范围为准。
+
+## 仓库内容
+
+| 路径 | 作用 |
+|---|---|
+| `paper/` | A4 中文论文、LaTeX 源文件和图表生成脚本 |
+| `graph_numerics.py` | 切比雪夫与普通、移位逆 Krylov 求解 |
+| `graph_retrieval_adaptive_audit.py` | 逐图界、谱统一界、尺度选择和缓存诊断 |
+| `graph_qdrant_system_audit.py` | 启动临时本机 Qdrant，测量向量检索加重排 |
+| `graph_sfm_pair_audit.py` | 等配对预算的 COLMAP 稀疏重建 |
+| `results/` | 原始日志和论文主要数字 CSV |
+| `tests/` | 可直接运行的数值回归测试 |
+
+图像、模型权重和第三方可执行文件由各发布方提供，仓库仅包含代码、论文与实验输出。引用数据集与基线时请使用论文参考文献中列出的原始工作。
