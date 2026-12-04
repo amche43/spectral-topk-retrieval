@@ -4,8 +4,9 @@ from unittest.mock import patch
 import numpy as np
 
 from graph_boundary_refinement import build_tail_cache, remaining, shortlist
+from graph_frontier_audit import evaluate, sparse_page, sparse_signal, tail_amplification
 from graph_numerics import Chebyshev, Krylov
-from graph_retrieval_adaptive_audit import (boundary, polynomial_page, row_norms,
+from graph_retrieval_adaptive_audit import (boundary, polynomial_page, polynomial_weights, row_norms,
                                             spectral_floor)
 from graph_spectral_boundary_audit import certify_pairs
 from scipy import sparse
@@ -116,6 +117,27 @@ class NumericsTest(unittest.TestCase):
         )
         self.assertTrue(accepted)
         self.assertEqual(challengers, 1)
+
+    def test_sparse_frontier_cannot_ignore_implicit_zero_scores(self):
+        scores = sparse_signal(20, np.arange(12), np.linspace(-1., -.4, 12))
+        _, gap = sparse_page(scores)
+        self.assertLess(gap, 0.)
+
+    def test_exact_and_budgeted_frontiers_match_the_matrix_exponential(self):
+        graph, lap = cycle()
+        rng = np.random.default_rng(279)
+        for time in (4., 16.):
+            coeff, _ = polynomial_weights(time)
+            amplification = tail_amplification(coeff)
+            oracle = expm(-time * lap)
+            for _ in range(5):
+                seed = np.zeros(len(lap))
+                seed[rng.choice(len(seed), 3, replace=False)] = rng.uniform(.8, 1.2, 3)
+                expected = np.sort(np.argsort(-(oracle @ seed))[:10])
+                for method in ('dense', 'frontier', 'switch', 'budget'):
+                    result = evaluate(graph, graph.tocsc(), seed, time, method, amplification)
+                    np.testing.assert_array_equal(np.sort(result.ids), expected)
+                    self.assertTrue(result.certified)
 
 
 if __name__ == "__main__":

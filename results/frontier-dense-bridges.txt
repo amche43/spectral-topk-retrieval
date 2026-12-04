@@ -1,0 +1,15 @@
+pooled graph 11315 nodes 173654 nonzeros build seconds 3.593
+copies / bridges / bridge weight / nodes / edges / time / queries / repeats 9 2048 1.0 101835 1595654 4.0 32 3
+component baseline compact queries / plan ms 0 24.022
+dense mean/p50/p95 ms [17.543, 18.0083, 21.2418] median edges / check candidates / degree [12765232, 101835, 8] queries using switch / dropping entries / replay / certified [0, 0, 0, 32] wrong 0
+component mean/p50/p95 ms [17.4423, 17.6953, 20.7515] median edges / check candidates / degree [12765232, 101835, 8] queries using switch / dropping entries / replay / certified [0, 0, 0, 32] wrong 0
+frontier mean/p50/p95 ms [26.6321, 25.4464, 54.2693] median edges / check candidates / degree [1860417, 65776, 8] queries using switch / dropping entries / replay / certified [0, 0, 0, 32] wrong 0
+switch mean/p50/p95 ms [12.2343, 12.3875, 16.1403] median edges / check candidates / degree [4857449, 101835, 8] queries using switch / dropping entries / replay / certified [32, 0, 0, 32] wrong 0
+budget mean/p50/p95 ms [12.0922, 12.4814, 18.9655] median edges / check candidates / degree [1203900, 57463, 8] queries using switch / dropping entries / replay / certified [16, 32, 1, 32] wrong 0
+copies / bridges / bridge weight / nodes / edges / time / queries / repeats 9 2048 1.0 101835 1595654 16.0 32 3
+component baseline compact queries / plan ms 0 24.405
+dense mean/p50/p95 ms [32.6002, 32.3285, 40.9455] median edges / check candidates / degree [25530464, 101835, 16] queries using switch / dropping entries / replay / certified [0, 0, 0, 32] wrong 0
+component mean/p50/p95 ms [32.5021, 31.7671, 41.7026] median edges / check candidates / degree [25530464, 101835, 16] queries using switch / dropping entries / replay / certified [0, 0, 0, 32] wrong 0
+frontier mean/p50/p95 ms [132.6078, 134.4826, 184.1807] median edges / check candidates / degree [13206612, 100521, 16] queries using switch / dropping entries / replay / certified [0, 0, 0, 32] wrong 0
+switch mean/p50/p95 ms [26.6842, 26.8898, 32.5917] median edges / check candidates / degree [16868623, 101835, 16] queries using switch / dropping entries / replay / certified [32, 0, 0, 32] wrong 0
+budget mean/p50/p95 ms [28.6239, 27.3954, 38.9787] median edges / check candidates / degree [16141382, 101835, 16] queries using switch / dropping entries / replay / certified [32, 32, 1, 32] wrong 0

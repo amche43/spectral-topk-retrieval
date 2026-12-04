@@ -76,6 +76,20 @@ python graph_sfm_pair_audit.py --overlap-control
 
 也可以用 `SPECTRAL_DINO_WEIGHTS` 指定单独的本地权重路径。South Building 与 Gerrard Hall 原始文件共约 1.4 GB，实验只提取抽取的照片和参考稀疏模型。重建使用 CPU 和冻结特征。不同 COLMAP 编译与求解器版本可能在临界配对上略有差异。
 
+## 自适应传播补测
+
+建议先将 `OPENBLAS_NUM_THREADS` 与 `OMP_NUM_THREADS` 均置为 2，如上文的环境变量方式。运行以下命令即可逐档复现，程序限制为最多 101,835 节点、64 条查询和 5 次重复。
+
+```bash
+python graph_frontier_audit.py --queries 32 --repeats 3
+python graph_frontier_audit.py --copies 9 --queries 32 --repeats 3 --bridges 2048 --bridge-weight 1
+python graph_frontier_audit.py --mnist path/to/mnist --queries 32 --repeats 3
+```
+
+MNIST 路径应包含 [训练图像](https://storage.googleapis.com/cvdf-datasets/mnist/train-images-idx3-ubyte.gz) 与 [测试图像](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz)，程序按官方文件的 SHA-256 和 IDX 头校验数据。两份文件合计约 11.6 MB，不需要下载标签或模型。
+
+运行记录见 `results/frontier-scale.txt`、`results/frontier-dense-bridges.txt` 和 `results/frontier-mnist.txt`。
+
 ## 论文排版
 
 `paper/thesis.pdf` 已编译。编辑 `paper/main.tex` 与 `paper/chapters/`。如需重建图表，在安装 Matplotlib 后运行 `python paper/build_figures.py`。从 `paper/` 使用 `tectonic -X compile main.tex` 编译，或使用支持 `ctex` 和 Fandol 中文字体的 XeLaTeX 编译两次以上生成目录与前后引用。已编译 PDF 使用本机宋体和微软雅黑的嵌入子集，源码默认可用 Fandol，分页会随字体变化。

@@ -27,6 +27,10 @@ Revisited Oxford 与 Revisited Paris 各 70 条查询，192 维缓存，固定�
 
 短程补测比较局部补算、按查询起始候选读取缓存的倒排补算，以及更频繁检查停止条件的切比雪夫。论文附录 B 报告质量、延迟、吞吐、缓存容量和分差核验的对照结果。
 
+## 自适应传播补测
+
+沿当前有信号的图节点传播，活跃边变多时切换到全图稀疏矩阵乘法。短程路径也可以丢弃影响较小的传播量，用剩余误差界确定前十。六万张 MNIST 实图的短程重排从 7.796 ms 降至 6.549 ms，32 条查询的前十集合均与参考一致。更小图库和更长扩散的收益较弱。完整对照与数据说明见 [补充实验报告](FRONTIER_EXPERIMENT.md)。
+
 ## 快速运行
 
 使用 Python 3.12。从仓库根目录执行。
@@ -51,6 +55,7 @@ Qdrant 与 COLMAP 复现依赖第三方软件或公开素材，版本、下载�
 | `graph_boundary_refinement.py` | 短程尾项缓存、选择性补算和跨城干扰图库 |
 | `graph_spectral_boundary_audit.py` | 零阶投影、多项式逐图界、分差界与扩容对照 |
 | `graph_qdrant_boundary_audit.py` | 短程检索质量及单、四并发系统基准 |
+| `graph_frontier_audit.py` | 按活跃边切换、带误差预算的传播和规模测试 |
 | `graph_sfm_pair_audit.py` | 等配对预算的 COLMAP 稀疏重建 |
 | `results/` | 原始日志和论文主要数字 CSV |
 | `tests/` | 可直接运行的数值回归测试 |
