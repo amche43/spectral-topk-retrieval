@@ -1,0 +1,14 @@
+pooled graph 11315 nodes 173654 nonzeros build seconds 2.738
+pooled-roxford5k 4.0 cosine hard mAP / raw top-10 positives [32.1348, 69.8571]
+pooled-roxford5k 4.0 heat hard mAP / raw top-10 positives [43.5878, 75.8571]
+pooled-rparis6k 4.0 cosine hard mAP / raw top-10 positives [52.9229, 97.4286]
+pooled-rparis6k 4.0 heat hard mAP / raw top-10 positives [71.3576, 97.4286]
+pooled 4.0 depth / width [4, 64] cache MiB 8.5463 setup seconds 36.294
+pooled 4.0 unverified prefix errors 42 of 140
+pooled 4.0 polynomial {'prefix': 0, 'tail': 0, 'full': 140, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 0 median/p95 refinement size [] median degree 8.0 mean/p50/p95/p99 ms [1.5461, 1.4769, 2.0729, 2.3585]
+pooled 4.0 polynomial-2 {'prefix': 0, 'tail': 0, 'full': 140, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 0 median/p95 refinement size [] median degree 8.0 mean/p50/p95/p99 ms [1.5209, 1.5087, 1.9499, 2.3272]
+pooled 4.0 row-only {'prefix': 0, 'tail': 0, 'full': 140, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 0 median/p95 refinement size [] median degree 8.0 mean/p50/p95/p99 ms [1.5762, 1.5088, 2.1458, 2.4562]
+pooled 4.0 all {'prefix': 0, 'tail': 114, 'full': 26, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 29 median/p95 refinement size [11315.0, 11315.0] median degree 4.0 mean/p50/p95/p99 ms [8.1794, 7.9211, 9.9645, 12.174]
+pooled 4.0 inverted {'prefix': 0, 'tail': 114, 'full': 26, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 29 median/p95 refinement size [] median degree 4.0 mean/p50/p95/p99 ms [1.2395, 1.0655, 2.1457, 2.6291]
+pooled 4.0 local {'prefix': 0, 'tail': 114, 'full': 26, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 29 median/p95 refinement size [23.0, 10689.7] median degree 4.0 mean/p50/p95/p99 ms [1.788, 1.0706, 7.1826, 8.4998]
+pooled 4.0 capped {'prefix': 0, 'tail': 101, 'full': 24, 'budget': 15, 'unresolved': 0} wrong 0 prefix errors repaired by tail 25 median/p95 refinement size [21.0, 53.8] median degree 4.0 mean/p50/p95/p99 ms [1.2645, 1.0674, 2.0872, 2.5822]

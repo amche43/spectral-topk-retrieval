@@ -59,8 +59,8 @@
 \begin{tabular}{rl}
 学\qquad 校 & \rule{7.2cm}{0.45pt}\\[0.9em]
 学\qquad 院 & \rule{7.2cm}{0.45pt}\\[0.9em]
-专\qquad 业 & 计算机科学与技术（师范）\\[0.9em]
-姓\qquad 名 & \rule{7.2cm}{0.45pt}\\[0.9em]
+专\qquad 业 & \rule{7.2cm}{0.45pt}\\[0.9em]
+姓\qquad 名 & \makebox[7.2cm][l]{amche43+gpt}\\[0.9em]
 学\qquad 号 & \rule{7.2cm}{0.45pt}\\[0.9em]
 指导教师 & \rule{7.2cm}{0.45pt}\\[0.9em]
 提交日期 & \rule{7.2cm}{0.45pt}
@@ -70,7 +70,7 @@
 \hypersetup{pageanchor=true}
 \pagenumbering{Roman}
 \InputIfFileExists{chapters/abstracts.tex}{}{\input{paper/chapters/abstracts.tex}}
-{\setstretch{1.02}\tableofcontents}
+{\small\setstretch{0.92}\tableofcontents}
 \clearpage
 \pagenumbering{arabic}
 \InputIfFileExists{chapters/introduction.tex}{}{\input{paper/chapters/introduction.tex}}
@@ -81,4 +81,5 @@
 \InputIfFileExists{chapters/conclusion.tex}{}{\input{paper/chapters/conclusion.tex}}
 \InputIfFileExists{chapters/references.tex}{}{\input{paper/chapters/references.tex}}
 \InputIfFileExists{chapters/appendix.tex}{}{\input{paper/chapters/appendix.tex}}
+\InputIfFileExists{chapters/boundary.tex}{}{\input{paper/chapters/boundary.tex}}
 \end{document}

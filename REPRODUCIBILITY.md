@@ -40,6 +40,23 @@ python graph_retrieval_shift_audit.py --shared-spectral
 python graph_qdrant_system_audit.py
 ```
 
+## 短程补充验证
+
+共享上面的数据、线程数和相似图规则。核心数值实验额外使用独立的 `scipy.sparse.linalg.expm_multiply` 复核全部短程查询。
+
+```bash
+python graph_boundary_refinement.py --time 4 --repeats 15
+python graph_boundary_refinement.py --time 4 --width 64 --repeats 9
+python graph_boundary_refinement.py --time 4 --depth 0 --repeats 9
+python graph_boundary_refinement.py --time 4 --depth 2 --repeats 15
+python graph_boundary_refinement.py --time 4 --pooled --width 64 --repeats 7
+python graph_spectral_boundary_audit.py
+python graph_qdrant_boundary_audit.py --repeats 12
+python graph_qdrant_boundary_audit.py --repeats 12 --width 64
+```
+
+Qdrant 短程脚本记录本机单并发和四并发的请求分位数及吞吐量。每种查询和方法在每个档位运行相同次数。汇总只包含向量请求与后续重排，结果文件以 `review-` 开头。合库模式把另一城市的现有公开图库作为干扰样本，沿用原始标注和查询，不能作为独立数据集。
+
 ## COLMAP 稀疏重建
 
 ```bash

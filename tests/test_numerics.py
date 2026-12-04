@@ -3,9 +3,11 @@ from unittest.mock import patch
 
 import numpy as np
 
+from graph_boundary_refinement import build_tail_cache, remaining, shortlist
 from graph_numerics import Chebyshev, Krylov
 from graph_retrieval_adaptive_audit import (boundary, polynomial_page, row_norms,
                                             spectral_floor)
+from graph_spectral_boundary_audit import certify_pairs
 from scipy import sparse
 from scipy.linalg import expm
 
@@ -76,6 +78,44 @@ class NumericsTest(unittest.TestCase):
         with patch("graph_retrieval_adaptive_audit.inertia_below", return_value=(4, 1.)):
             with self.assertRaises(AssertionError):
                 spectral_floor(sparse.csr_matrix(lap), values, vectors, 8)
+
+    def test_sparse_tail_matches_reference_and_inverted_cache(self):
+        graph, lap = cycle()
+        oracle = expm(-4. * lap)
+        cache = build_tail_cache(graph, 4., depth=4, width=8, block_size=5)
+        inverted = cache.inverted()
+        rng = np.random.default_rng(347)
+        for _ in range(15):
+            seed = np.zeros(len(lap))
+            seed[rng.choice(len(lap), 5, replace=False)] = rng.normal(size=5)
+            expected = np.sort(np.argsort(-(oracle @ seed))[:10])
+            row_values, row_bounds = cache.refine(seed, slice(None))
+            column_values, column_bounds = cache.refine_inverted(seed, inverted)
+            np.testing.assert_allclose(column_values, row_values, rtol=0, atol=1e-13)
+            np.testing.assert_allclose(column_bounds, row_bounds, rtol=0, atol=1e-13)
+            for method in ('polynomial-2', 'inverted', 'local', 'capped'):
+                ids, status, _, _ = shortlist(graph, seed, 4., cache, method, inverted)
+                self.assertNotEqual(status, 'unresolved')
+                np.testing.assert_array_equal(np.sort(ids), expected)
+
+    def test_interval_filter_keeps_boundary_ties(self):
+        lo = np.array([8., 3., 2., -1.])
+        hi = np.array([9., 4., 3., 2.])
+        locked, candidates = remaining(lo, hi, 2)
+        np.testing.assert_array_equal(locked, [0])
+        np.testing.assert_array_equal(candidates, [1, 2])
+
+    def test_pair_test_can_use_canceling_errors(self):
+        values = np.array([1., .9, .2])
+        bounds = np.array([.1, .1, .1])
+        projection = np.array([[.1], [.1], [0.]])
+        remaining_energy = np.zeros(3)
+        self.assertLess(values[0] - bounds[0], values[1] + bounds[1])
+        accepted, challengers = certify_pairs(
+            values, np.array([0]), bounds, projection, remaining_energy, 1., 0.
+        )
+        self.assertTrue(accepted)
+        self.assertEqual(challengers, 1)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,22 @@
+roxford5k 4.0 cosine hard mAP / raw top-10 positives [38.4659, 73.0]
+roxford5k 4.0 heat hard mAP / raw top-10 positives [46.8865, 77.0]
+roxford5k 4.0 depth / width [4, 64] cache MiB 3.7713 setup seconds 7.679
+roxford5k 4.0 unverified prefix errors 13 of 70
+roxford5k 4.0 polynomial {'prefix': 0, 'tail': 0, 'full': 70, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 0 median/p95 refinement size [] median degree 8.0 mean/p50/p95/p99 ms [0.6922, 0.6453, 0.9659, 1.1079]
+roxford5k 4.0 polynomial-2 {'prefix': 0, 'tail': 0, 'full': 70, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 0 median/p95 refinement size [] median degree 8.0 mean/p50/p95/p99 ms [0.6711, 0.6625, 0.9219, 1.1216]
+roxford5k 4.0 row-only {'prefix': 0, 'tail': 0, 'full': 70, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 0 median/p95 refinement size [] median degree 8.0 mean/p50/p95/p99 ms [0.7106, 0.662, 0.9914, 1.1628]
+roxford5k 4.0 all {'prefix': 0, 'tail': 65, 'full': 5, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 9 median/p95 refinement size [4993.0, 4993.0] median degree 4.0 mean/p50/p95/p99 ms [3.5711, 3.4343, 4.5533, 5.3044]
+roxford5k 4.0 inverted {'prefix': 0, 'tail': 65, 'full': 5, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 9 median/p95 refinement size [] median degree 4.0 mean/p50/p95/p99 ms [0.5076, 0.4492, 0.8104, 1.1881]
+roxford5k 4.0 local {'prefix': 0, 'tail': 65, 'full': 5, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 9 median/p95 refinement size [17.5, 4919.2] median degree 4.0 mean/p50/p95/p99 ms [0.9084, 0.4562, 3.5471, 4.439]
+roxford5k 4.0 capped {'prefix': 0, 'tail': 56, 'full': 2, 'budget': 12, 'unresolved': 0} wrong 0 prefix errors repaired by tail 8 median/p95 refinement size [17.0, 35.4] median degree 4.0 mean/p50/p95/p99 ms [0.5471, 0.4593, 0.9704, 1.1122]
+rparis6k 4.0 cosine hard mAP / raw top-10 positives [56.3154, 97.5714]
+rparis6k 4.0 heat hard mAP / raw top-10 positives [72.7525, 97.1429]
+rparis6k 4.0 depth / width [4, 64] cache MiB 4.7751 setup seconds 11.327
+rparis6k 4.0 unverified prefix errors 25 of 70
+rparis6k 4.0 polynomial {'prefix': 0, 'tail': 0, 'full': 70, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 0 median/p95 refinement size [] median degree 8.0 mean/p50/p95/p99 ms [0.8794, 0.8158, 1.1985, 1.4108]
+rparis6k 4.0 polynomial-2 {'prefix': 0, 'tail': 0, 'full': 70, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 0 median/p95 refinement size [] median degree 8.0 mean/p50/p95/p99 ms [0.8798, 0.8472, 1.2034, 1.3884]
+rparis6k 4.0 row-only {'prefix': 0, 'tail': 0, 'full': 70, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 0 median/p95 refinement size [] median degree 8.0 mean/p50/p95/p99 ms [0.9018, 0.8326, 1.2645, 1.5825]
+rparis6k 4.0 all {'prefix': 0, 'tail': 50, 'full': 20, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 16 median/p95 refinement size [6322.0, 6322.0] median degree 4.0 mean/p50/p95/p99 ms [4.7837, 4.5882, 6.3235, 7.4981]
+rparis6k 4.0 inverted {'prefix': 0, 'tail': 50, 'full': 20, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 16 median/p95 refinement size [] median degree 4.0 mean/p50/p95/p99 ms [0.732, 0.5816, 1.338, 1.5492]
+rparis6k 4.0 local {'prefix': 0, 'tail': 50, 'full': 20, 'budget': 0, 'unresolved': 0} wrong 0 prefix errors repaired by tail 16 median/p95 refinement size [24.0, 84.1] median degree 4.0 mean/p50/p95/p99 ms [0.8612, 0.6026, 1.7969, 4.1114]
+rparis6k 4.0 capped {'prefix': 0, 'tail': 48, 'full': 19, 'budget': 3, 'unresolved': 0} wrong 0 prefix errors repaired by tail 16 median/p95 refinement size [24.0, 67.9] median degree 4.0 mean/p50/p95/p99 ms [0.7425, 0.6006, 1.3192, 1.6764]

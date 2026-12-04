@@ -1,0 +1,23 @@
+server {'title': 'qdrant - vector search engine', 'version': '1.20.3', 'commit': '0e7061a7ad2e0660ca7507ad154eb2e95e6f51c6'}
+roxford5k indexed / total vectors 4993 4993 collection load + indexing seconds 8.47
+roxford5k tail cache width/seconds/MiB 64 6.818 3.7713
+roxford5k raw top-10 positive % original / short heat [73.0, 77.0] short-heat hard mAP % 46.8497 paired grouped bootstrap 95% interval pp [1.184, 7.8464] query groups 12
+roxford5k 1 workers HNSW requests 840 mismatches 0 {'requests/s': 371.376, 'mean/p50/p95/p99 ms': [2.5964, 2.5479, 3.3471, 3.7682], 'tail accepts': 0}
+roxford5k 1 workers Chebyshev requests 840 mismatches 0 {'requests/s': 284.606, 'mean/p50/p95/p99 ms': [3.4417, 3.3771, 4.298, 4.8304], 'tail accepts': 0}
+roxford5k 1 workers Inverted correction requests 840 mismatches 0 {'requests/s': 293.843, 'mean/p50/p95/p99 ms': [3.3198, 3.205, 4.2112, 4.8673], 'tail accepts': 780}
+roxford5k 1 workers Capped local correction requests 840 mismatches 0 {'requests/s': 295.331, 'mean/p50/p95/p99 ms': [3.3171, 3.2408, 4.2314, 4.8115], 'tail accepts': 684}
+roxford5k 4 workers HNSW requests 840 mismatches 0 {'requests/s': 550.653, 'mean/p50/p95/p99 ms': [6.8755, 6.6066, 10.7283, 12.6422], 'tail accepts': 0}
+roxford5k 4 workers Chebyshev requests 840 mismatches 0 {'requests/s': 457.398, 'mean/p50/p95/p99 ms': [8.4657, 8.339, 11.3916, 12.8864], 'tail accepts': 0}
+roxford5k 4 workers Inverted correction requests 840 mismatches 0 {'requests/s': 452.016, 'mean/p50/p95/p99 ms': [8.5743, 8.354, 11.8389, 13.5376], 'tail accepts': 780}
+roxford5k 4 workers Capped local correction requests 840 mismatches 0 {'requests/s': 455.977, 'mean/p50/p95/p99 ms': [8.4976, 8.2514, 12.1734, 13.7255], 'tail accepts': 684}
+rparis6k indexed / total vectors 6322 6322 collection load + indexing seconds 10.862
+rparis6k tail cache width/seconds/MiB 64 11.906 4.7751
+rparis6k raw top-10 positive % original / short heat [97.5714, 97.1429] short-heat hard mAP % 72.7525 paired grouped bootstrap 95% interval pp [-1.0, 0.0] query groups 11
+rparis6k 1 workers HNSW requests 840 mismatches 0 {'requests/s': 395.672, 'mean/p50/p95/p99 ms': [2.436, 2.3755, 3.1146, 3.3766], 'tail accepts': 0}
+rparis6k 1 workers Chebyshev requests 840 mismatches 0 {'requests/s': 278.183, 'mean/p50/p95/p99 ms': [3.5217, 3.4539, 4.2632, 4.7039], 'tail accepts': 0}
+rparis6k 1 workers Inverted correction requests 840 mismatches 0 {'requests/s': 288.326, 'mean/p50/p95/p99 ms': [3.3933, 3.3284, 4.2254, 4.7164], 'tail accepts': 600}
+rparis6k 1 workers Capped local correction requests 840 mismatches 0 {'requests/s': 283.775, 'mean/p50/p95/p99 ms': [3.4528, 3.3813, 4.3691, 4.8172], 'tail accepts': 576}
+rparis6k 4 workers HNSW requests 840 mismatches 0 {'requests/s': 589.5, 'mean/p50/p95/p99 ms': [6.4146, 6.1858, 10.085, 11.5337], 'tail accepts': 0}
+rparis6k 4 workers Chebyshev requests 840 mismatches 0 {'requests/s': 460.469, 'mean/p50/p95/p99 ms': [8.3743, 8.3163, 10.9322, 12.3555], 'tail accepts': 0}
+rparis6k 4 workers Inverted correction requests 840 mismatches 0 {'requests/s': 454.999, 'mean/p50/p95/p99 ms': [8.5254, 8.2395, 12.4733, 14.5866], 'tail accepts': 600}
+rparis6k 4 workers Capped local correction requests 840 mismatches 0 {'requests/s': 460.616, 'mean/p50/p95/p99 ms': [8.3983, 8.1329, 12.3179, 13.8843], 'tail accepts': 576}
