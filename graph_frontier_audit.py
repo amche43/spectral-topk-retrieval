@@ -33,6 +33,7 @@ class Page:
     switched: bool = False
     certified: bool = True
     replayed: bool = False
+    replay_ms: float = 0.
 
 
 def sparse_signal(n, indices, values):
@@ -59,7 +60,8 @@ def tail_amplification(coeff):
                      for i in orders])
 
 
-def frontier_page(graph, columns, seed, time, method, amplification, checkpoint=None):
+def frontier_page(graph, columns, seed, time, method, amplification, checkpoint=None,
+                  *, budget_fraction=.10):
     n = graph.shape[0]
     coeff, tail = polynomial_weights(time)
     norm = np.linalg.norm(seed)
@@ -76,7 +78,9 @@ def frontier_page(graph, columns, seed, time, method, amplification, checkpoint=
     exact_checkpoint = None
 
     def replay():
+        start = perf_counter()
         page = frontier_page(graph, columns, seed, time, 'switch', amplification, exact_checkpoint)
+        page.replay_ms = 1000. * (perf_counter() - start)
         page.edges += touched
         page.dropped = discarded
         page.replayed = True
@@ -128,7 +132,7 @@ def frontier_page(graph, columns, seed, time, method, amplification, checkpoint=
                 return Page(ids, order, touched, scores.nnz, discarded)
             if error > 0. and tail[order] * norm <= 2. * error:
                 return replay()
-            budget = max(budget, .10 * gap)
+            budget = max(budget, budget_fraction * gap)
     # Rare unresolved ties can use the same high-accuracy full score as the audit.
     reference = Chebyshev(graph, (time,), 5e-13)
     values = reference.apply(seed)[:, 0]
@@ -206,7 +210,7 @@ def mnist_pixels(path, size, expected_sha):
     return pixels.reshape(size, 7, 4, 7, 4).mean(axis=(2, 4), dtype=np.float32).reshape(size, 49)
 
 
-def mnist_graph(directory, query_count):
+def mnist_graph(directory, query_count, *, heldout=False, return_degree=False):
     start = perf_counter()
     train = mnist_pixels(
         directory / 'train-images-idx3-ubyte.gz', 60000,
@@ -217,6 +221,9 @@ def mnist_graph(directory, query_count):
         '8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6',
     )
     selected = np.random.default_rng(472).choice(len(test), query_count, replace=False)
+    if heldout:
+        available = np.setdiff1d(np.arange(len(test)), selected)
+        selected = np.random.default_rng(919).choice(available, query_count, replace=False)
     mean = train.mean(axis=0)
     train -= mean
     _, vectors = np.linalg.eigh(train.T @ train)
@@ -232,12 +239,15 @@ def mnist_graph(directory, query_count):
         (np.exp(-(distances.ravel()[keep] / spread)**2), (rows[keep], flat_indices[keep])),
         shape=(len(train), len(train)),
     )
-    graph = symmetric_normalize(edges.minimum(edges.T))
+    adjacency = edges.minimum(edges.T)
+    graph = symmetric_normalize(adjacency)
     distance, near = tree.query((test[selected] - mean) @ axes, k=10, eps=.5, workers=2)
     seeds = np.zeros((query_count, len(train)))
     seeds[np.arange(query_count)[:, None], near] = np.exp(-(distance / spread)**2)
     print('MNIST image graph', len(train), 'nodes', graph.nnz, 'nonzeros',
           'descriptor and graph seconds', round(perf_counter() - start, 3), flush=True)
+    if return_degree:
+        return graph, seeds, np.asarray(adjacency.sum(axis=1)).ravel()
     return graph, seeds
 
 

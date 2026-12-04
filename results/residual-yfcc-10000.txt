@@ -1,0 +1,8 @@
+YFCC 10000 graph build seconds / nonzeros / connected components / isolates 0.7723 154636 66 60 process working set / peak MiB [72.54, 100.33]
+YFCC 10000 reference seconds / median exact cosine seed ms 0.679 0.1517
+YFCC 10000 untied reference pages / total; minimum top10 gap; independent max error 65 70 0.0 3.3403293152323155e-14
+YFCC 10000 spectral prep seconds / dense LDL ms / tail cutoff 60.0335 41176.024 0.2772041985215526
+YFCC 10000 euler / diagonal offline seconds / diagonal degree 28.4586 55.5264 47
+YFCC 10000 full-heat early / wrong untied / requests 0 0 210 mean/P95/P99 ms [11.38226, 78.38321, 82.05272] process working set / peak MiB [174.55, 713.79]
+YFCC 10000 regional-euler early / wrong untied / requests 65 0 210 mean/P95/P99 ms [6.33293, 79.87501, 82.84474] process working set / peak MiB [174.55, 713.79]
+YFCC 10000 regional-diagonal early / wrong untied / requests 60 0 210 mean/P95/P99 ms [6.73165, 80.06802, 85.76547] process working set / peak MiB [174.55, 713.79]

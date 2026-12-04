@@ -1,0 +1,41 @@
+\chapter{查询相关的对角残差证书}
+\label{chap:diagonal-final}
+
+\section{由余谱热核对角约束查询误差}
+
+巴黎数据上最低频 192 维的近似前十在 70 条查询中均正确，逐图界直接确认 35 条。以全图高精度分数计算实际残差并事后生成最紧对称区间，放行数为 68。去掉原半径末尾数值余量仍放行 35 条，以真实余谱行范数代替 Euler 行范数界则放行 58 条。这些诊断把证书的松弛与近似评分的误差分开。
+
+若谱基精确正交，按式 \eqref{eq:surrogate} 分解，定义 $K_0=e^{-tL_0}-Ue^{-t\Lambda}U\tr$。它在保留空间上为零，在补空间上是对称矩阵指数，因此半正定。对任意二阶主子式有 $|(K_0)_{ij}|\le\sqrt{(K_0)_{ii}(K_0)_{jj}}$。若 $d_i\ge(K_0)_{ii}$ 且 $d_i\ge0$，则余谱误差可由至多十个查询种子缩放
+\begin{equation}
+ |(K_0q)_i|\le \sqrt{d_i}\sum_{j\in\operatorname{supp}(q)}|q_j|\sqrt{d_j}.
+ \label{eq:query-diagonal}
+\end{equation}
+这里只需保存每张图的一个对角上界。按式 \eqref{eq:region-final} 进行区域核验时使用 $\eta_i=\sqrt{d_i}$，$\mu(q)=\sum_j|q_j|\sqrt{d_j}$。
+
+\section{数值谱基的极分解及扰动量}
+
+设存储谱基的 Gram 误差满足 $\delta\ge\norm{U\tr U-I}_2$ 且 $\delta<1$。令 $W=U(U\tr U)^{-1/2}$ 为数学上的极因子。由奇异值位于 $[\sqrt{1-\delta},\sqrt{1+\delta}]$，得到
+\[
+ \norm{U-W}_2\le\alpha=\frac{\delta}{1+\sqrt{1-\delta}}.
+\]
+极因子只用于推导，实际评分仍采用存储的 $U$\cite{highampolar}。改令 $Q=I-WW\tr$、$L_0=W\Lambda W\tr+QLQ$，并令 $R_W=LW-W\Lambda$。直接展开得
+\begin{align*}
+ L-L_0&=R_WW\tr+WR_W\tr Q,\\
+ \norm{R_W}_2&\le\norm{LU-U\Lambda}_2+(\norm L_2+\norm\Lambda_2)\alpha.
+\end{align*}
+若 $L$ 的谱下界为 $-\omega$，且 $\Lambda$ 非负，$L_0$ 的谱下界同样至少为 $-\omega$。由式 \eqref{eq:duhamel} 得
+\[
+ \norm{e^{-tL}-e^{-tL_0}}_2\le 2t e^{t\omega}\norm{R_W}_2.
+\]
+保留项由 $W$ 改回 $U$ 时，变化范数至多 $(1+\sqrt{1+\delta})\alpha$。用两项上界之和记为 $\Gamma$。用 $W$ 定义的参考余谱 $K_0$ 仍为半正定。实际评分的误差上界为式 \eqref{eq:query-diagonal} 加 $\Gamma\norm q_2$。
+
+若 $h_i^+\ge (e^{-tL})_{ii}$，则可取
+\begin{equation}
+ d_i=\max\{0,h_i^+-[Ue^{-t\Lambda}U\tr]_{ii}+\Gamma\}.
+ \label{eq:diag-built}
+\end{equation}
+这里 $\Gamma$ 同时为构建对角上界和部署时每条查询的扰动提供余量。证明所需的是正交偏差、Ritz 残差与算子范数上界，未使用任何遗漏模态的顺序，因此对角证书可跳过惯性检查。论文的上一章逐图界继续使用它自己的谱下界。数值实现保存截断尾量与双精度余量，严格性适用于给定上界成立的条件，机器级舍入与异常输入仍有局限。
+
+\section{逐点构建与部署成本}
+
+对标准基向量分块执行热核多项式，只累加各自的对角元素。令多项式尾界为 $\tau$，则可用该多项式的对角值加 $\tau$ 作为 $h_i^+$。构建只驻留有限个列块，在线将原逐图敏感度数组替换成 $\sqrt{d_i}$，所需谱缓存与区域元数据相同。单独跳过惯性检查的巴黎运行报告 2.75 秒谱求解和 21.63 秒对角与区域构建，68 条提前返回且 70 个最终前十集合均复现参考。

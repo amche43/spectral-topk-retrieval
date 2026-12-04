@@ -90,6 +90,126 @@ MNIST 路径应包含 [训练图像](https://storage.googleapis.com/cvdf-dataset
 
 运行记录见 `results/frontier-scale.txt`、`results/frontier-dense-bridges.txt` 和 `results/frontier-mnist.txt`。
 
+## 回退上限及预算强度
+
+沿用上述数据目录和两线程设置。两个 MNIST 查询组各有 32 条且互不重合。
+
+```bash
+python graph_replay_audit.py --mnist path/to/mnist --repeats 7
+python graph_replay_audit.py --mnist path/to/mnist --heldout --repeats 7
+python graph_replay_audit.py --copies 1 5 9 --times 16 --repeats 5
+python graph_replay_audit.py --mnist path/to/mnist --sweep --repeats 5
+python graph_replay_audit.py --mnist path/to/mnist --heldout --sweep --repeats 5
+```
+
+记录保存于 `results/replay-*.txt`。反事实列仅从总时延扣除实测回退时延。
+
+## 区域核验与局部热核
+
+区域比较沿用主库与开头的数据目录配置，线程数设为 2。独立局部热核对照额外依赖 Numba 0.68.1 和 llvmlite 0.50.0，可在复现虚拟环境内安装。
+
+```bash
+python graph_regional_audit.py --repeats 7
+python graph_regional_audit.py --leaf-size 256
+python -m pip install numba==0.68.1 llvmlite==0.50.0
+python graph_local_heat_audit.py
+python graph_local_heat_audit.py --mnist path/to/mnist
+python graph_replay_audit.py --mnist path/to/mnist --heldout --times 16 --profile
+```
+
+日志保存于 `results/regional-*.txt`。请分别查看无分析器时延和函数级分析记录。区域实验与局部热核实验使用不同扩散时间，方法比较应限定于各自的同配置组。
+
+## 分层联合界与区域评分上限
+
+沿用同一数据目录和两线程设置。计时从已有查询种子开始，包含投影、核验和必要的全图回退。日志中的理想评分上限仅扣除全量逐图矩阵向量乘法。
+
+```bash
+python graph_hierarchical_audit.py --repeats 7
+python graph_hierarchical_audit.py --rank 96 --repeats 5
+```
+
+分项计时、参考名单验证和各边界的逐区域检查都由同一程序执行。原始记录见 `results/regional-tree-rank192.txt` 与 `results/regional-tree-rank96.txt`，讨论见 [分层谱残差核验实验](HIERARCHICAL_EXPERIMENT.md)。
+
+## 固定缓存与同内存预算竞争力
+
+继续使用两线程与相同地标数据目录。MNIST 竞争力对照在前面的两个图像档之外，需同目录下的 [训练标签](https://storage.googleapis.com/cvdf-datasets/mnist/train-labels-idx1-ubyte.gz) 与 [测试标签](https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz)，标签文件大小合计约 34 KB。它不依赖冻结特征权重。地标合库与 MNIST 每次各运行一个进程。含稠密惯性检查的运行，建议提前留出 3 GiB 可用内存。
+
+```bash
+python graph_cache_oracle_audit.py
+python graph_competitiveness_audit.py --dataset roxford5k --sparse-build
+python graph_competitiveness_audit.py --dataset rparis6k --sparse-build
+python graph_competitiveness_audit.py --dataset pooled --sparse-build
+python graph_competitiveness_audit.py --dataset mnist --mnist path/to/mnist --sparse-build
+python graph_competitiveness_audit.py --dataset pooled --sparse-only
+python graph_local_heat_audit.py --times 64
+```
+
+缓存上限诊断以已知真实残差构造对称区间。稀疏构建对照验证分解余量并检查同一前十目标。每种对照的计时范围与边界见 [竞争力实验](COMPETITIVENESS_EXPERIMENT.md) 及 `results/competitiveness-*.txt`。
+
+## 余谱对角核验与自然图库
+
+沿用地标描述符与本机 Qdrant 官方二进制配置。除 Qdrant 四客户端并发测试所用的单线程数学库设置以外，CPU 数学库可设为两线程。
+
+```bash
+python graph_residual_audit.py --dataset rparis6k --dataset roxford5k
+python graph_residual_audit.py --dataset rparis6k --diagonal-only
+python graph_qdrant_residual_audit.py --dataset rparis6k --dataset roxford5k
+```
+
+从 Big-ANN 官方数据文件下载指定字节范围。范围含 8 字节文件头，脚本按原始总行数、维度和实际读取行数验证数据。小库和大库均以同一前缀形成确定的图库。两条下载分别约 19.2 MB 和 19 KB。
+
+```bash
+curl -fL --range 0-19200007 --max-filesize 19200008 -o yfcc-gallery-prefix.u8bin https://dl.fbaipublicfiles.com/billion-scale-ann-benchmarks/yfcc100M/base.10M.u8bin
+curl -fL --range 0-19207 --max-filesize 19208 -o yfcc-query-prefix.u8bin https://dl.fbaipublicfiles.com/billion-scale-ann-benchmarks/yfcc100M/query.public.100K.u8bin
+python graph_natural_scale_audit.py --size 10000 --gallery yfcc-gallery-prefix.u8bin --queries yfcc-query-prefix.u8bin
+python graph_natural_scale_audit.py --size 100000 --gallery yfcc-gallery-prefix.u8bin --queries yfcc-query-prefix.u8bin
+```
+
+十万规模对照执行全图热基线并测量部分对角工作块和有界无逆迭代。每项数据和假设见 [对角核验实验](RESIDUAL_DIAGONAL_EXPERIMENT.md) 及 `results/residual-*.txt`。
+
+## 非负热核批量探测与证书校准
+
+沿用两线程、上述地标描述符与 YFCC 前缀。巴黎和一万 YFCC 都构建 192 维缓存，并以校准与留出集合对测。十万档对所有节点产生分组热核对角上界，以逐点抽样检查上界及紧度。
+
+```bash
+python graph_diagonal_probe_audit.py --dataset rparis6k
+python graph_diagonal_probe_audit.py --dataset rparis6k --pair-pilot
+python graph_diagonal_probe_audit.py --dataset yfcc --size 10000 --gallery yfcc-gallery-prefix.u8bin --queries yfcc-query-prefix.u8bin
+python graph_diagonal_probe_audit.py --dataset yfcc --size 100000 --gallery yfcc-gallery-prefix.u8bin --queries yfcc-query-prefix.u8bin
+```
+
+见 [证明和实验报告](DIAGONAL_PROBING_EXPERIMENT.md)。测试前可执行 `python -m unittest discover -s tests`，其中包含非正交 Ritz 基与正项探测的误差界检查。
+
+## 余谱干扰与部分精算
+
+沿用两线程和地标描述符。逐块传播仅累计组内余谱干扰，内存中不驻留完整热核。
+
+```bash
+python graph_partial_diagonal_audit.py --dataset rparis6k --dataset roxford5k
+python graph_partial_diagonal_audit.py --dataset rparis6k --dataset roxford5k --coverage-only
+```
+
+见 [实验口径和结果](PARTIAL_DIAGONAL_EXPERIMENT.md)。
+
+## 回退后的因果式对角精算
+
+沿用相同资源设置。首个命令顺序访问地标组并重复同一批查询；第二个命令只用部分地标组预热，然后切换到此前未处理的地标组。每次更新真正运行局部矩阵函数传播，加入累计生命周期时间。
+
+```bash
+python graph_lazy_diagonal_audit.py --dataset rparis6k --dataset roxford5k
+python graph_lazy_diagonal_audit.py --shift --dataset rparis6k --dataset roxford5k
+```
+
+见 [在线回放与精算摊销](CAUSAL_DIAGONAL_EXPERIMENT.md) 及 `results/lazy-diagonal-*.txt`。
+
+不同照片之间的复用检验从同组和异组照片分别预热，查询阶段冻结其状态，并另行前向回放每张只访问一次的交替与随机序列。
+
+```bash
+python graph_view_transfer_audit.py --dataset rparis6k --dataset roxford5k
+```
+
+见 [不同照片的复用实验](VIEW_TRANSFER_EXPERIMENT.md) 和 `results/view-transfer-*.txt`。
+
 ## 论文排版
 
 `paper/thesis.pdf` 已编译。编辑 `paper/main.tex` 与 `paper/chapters/`。如需重建图表，在安装 Matplotlib 后运行 `python paper/build_figures.py`。从 `paper/` 使用 `tectonic -X compile main.tex` 编译，或使用支持 `ctex` 和 Fandol 中文字体的 XeLaTeX 编译两次以上生成目录与前后引用。已编译 PDF 使用本机宋体和微软雅黑的嵌入子集，源码默认可用 Fandol，分页会随字体变化。

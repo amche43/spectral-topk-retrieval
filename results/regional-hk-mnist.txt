@@ -1,0 +1,13 @@
+MNIST image graph 60000 nodes 713240 nonzeros descriptor and graph seconds 1.533
+local heat nodes / t / queries / repeats 60000 4.0 32 3
+chebyshev mean / p50 / p95 ms [7.3144, 7.2862, 9.4653] median edges 5705920 certified 32 wrong 0
+switch mean / p50 / p95 ms [5.6594, 6.2202, 7.7034] median edges 1885096 certified 32 wrong 0
+hk-relax-1e-3 mean / p50 / p95 ms [3.3447, 2.1911, 10.6017] median edges 183829 certified 27 wrong 0
+hk-relax-1e-4 mean / p50 / p95 ms [4.0863, 3.7619, 12.353] median edges 374444 certified 30 wrong 0
+hk-no-drop mean / p50 / p95 ms [18.3877, 18.4248, 28.931] median edges 2798868 certified 32 wrong 0
+local heat nodes / t / queries / repeats 60000 16.0 32 3
+chebyshev mean / p50 / p95 ms [16.7388, 16.4735, 19.6743] median edges 12838320 certified 32 wrong 0
+switch mean / p50 / p95 ms [15.8821, 16.007, 18.6988] median edges 9347479 certified 32 wrong 0
+hk-relax-1e-3 mean / p50 / p95 ms [30.3446, 30.6941, 38.4754] median edges 14577193 certified 0 wrong 0
+hk-relax-1e-4 mean / p50 / p95 ms [43.6717, 47.2714, 62.1989] median edges 17001765 certified 5 wrong 0
+hk-no-drop mean / p50 / p95 ms [116.7441, 117.323, 143.0793] median edges 19186315 certified 32 wrong 0

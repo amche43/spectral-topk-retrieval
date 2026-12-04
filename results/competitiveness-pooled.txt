@@ -1,0 +1,14 @@
+pooled graph 11315 nodes 173654 nonzeros build seconds 3.566
+pooled world prep seconds / graph nnz / rows / queries 4.412 173654 11315 140
+pooled spectrum seconds / rank computed 13.067 193
+pooled rank 192 dense LDL / sensitivity / cache build ms [46756.801, 34269.262, 81068.236] dense matrix MiB 976.785 cut / pivot [0.0519410376937656, 0.0006273353388197087] process RSS / peak MiB [146.49, 817.05]
+pooled offline regional layout ms / leaf count / extra cache modes 20.365 128 3
+pooled comparison spectrum seconds / rank computed 13.242 196
+pooled rank 195 dense LDL / sensitivity / cache build ms [46795.444, 34569.85, 81411.795] dense matrix MiB 976.785 cut / pivot [0.05356963848375515, 0.0004095377360285646] process RSS / peak MiB [214.83, 892.96]
+pooled sparse cut / dense cut / signed-block comparison 0.05193835898335116 0.0519410376937656 same inertia factor ms / verify ms / factor nnz / residual / allowance-inclusive error [1235.3482000007716, 7001.6029999997045, 4295672.0, 2.358955229534778e-09, 2.6797104144396637e-06] process RSS / peak MiB [215.81, 892.96]
+roxford5k quality cosine and heat [medium and hard x mAP and Prec@10] % [[60.066, 70.571], [32.135, 36.714]] [[43.903, 63.429], [22.1, 35.857]]
+rparis6k quality cosine and heat [medium and hard x mAP and Prec@10] % [[74.885, 98.0], [52.923, 88.714]] [[86.858, 94.571], [76.586, 91.571]]
+pooled full-192 mean / P95 / P99 latency ms [5.4379, 7.6892, 8.8618] scored % / certified / target errors [100.0, 28, 0] online cache KiB 34034.9 paired savings against memory-matched full / grouped 95% interval ms [0.0978, [0.0586, 0.1419]]
+pooled region-192 mean / P95 / P99 latency ms [5.5877, 8.3869, 9.5343] scored % / certified / target errors [59.498, 28, 0] online cache KiB 34702.3 paired savings against memory-matched full / grouped 95% interval ms [-0.0521, [-0.1993, 0.0955]]
+pooled full-195 mean / P95 / P99 latency ms [5.5357, 7.9107, 9.3304] scored % / certified / target errors [100.0, 28, 0] online cache KiB 34565.31 paired savings against memory-matched full / grouped 95% interval ms [0.0, [0.0, 0.0]]
+pooled chebyshev mean / P95 / P99 latency ms [5.7022, 6.9762, 7.9624] scored % / certified / target errors [0.0, 0, 0] online cache KiB 0.0 paired savings against memory-matched full / grouped 95% interval ms [-0.1665, [-0.9253, 0.519]]

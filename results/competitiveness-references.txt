@@ -1,0 +1,5 @@
+mnist world prep seconds / graph nnz / rows / queries 1.058 176332 10000 100
+mnist independent top-ten reference matches 100 max score difference 1.0364625824266227e-13
+pooled graph 11315 nodes 173654 nonzeros build seconds 3.605
+pooled world prep seconds / graph nnz / rows / queries 4.469 173654 11315 140
+pooled independent top-ten reference matches 140 max score difference 1.5284995491526843e-13

@@ -99,7 +99,7 @@ def outcomes(record, latency):
     x, w = np.arange(2), .24
     colors = ["#788d99", "#385a70", "#2b887e"]
     sets = (OXFORD, PARIS)
-    for i, (name, label) in enumerate((("global-cached-max", "Uniform bound"),
+    for i, (name, label) in enumerate((("global-cached-max", "Uniform bound (shared maximum)"),
                                      ("row", "Per-image bound"))):
         values = [record[(key, name)]["accepted"] for key in sets]
         bars = axes[0].bar(x+(i-.5)*w, values, w, color=colors[i+1], label=label)
@@ -110,7 +110,8 @@ def outcomes(record, latency):
         values = [latency[(key, name)][0][1] for key in sets]
         bars = axes[1].bar(x+(i-1)*w, values, w, color=colors[i], label=label)
         axes[1].bar_label(bars, fmt="%.2f", fontsize=8, padding=4)
-    axes[0].set(ylabel="Queries (out of 70)", ylim=(0,78), title="(a) Early returns at rank 192")
+    axes[0].set(ylabel="Queries returned early (out of 70)", ylim=(0,78),
+                title="(a) Early returns ($r=192$, $t=64$)")
     axes[1].set(ylabel="Mean latency (ms)", ylim=(0,6.45), title="(b) Local Qdrant requests")
     for ax in axes:
         ax.set_xticks(x, ["Oxford", "Paris"])

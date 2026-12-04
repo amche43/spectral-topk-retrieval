@@ -4,7 +4,13 @@ from unittest.mock import patch
 import numpy as np
 
 from graph_boundary_refinement import build_tail_cache, remaining, shortlist
+from graph_competitiveness_audit import sparse_floor
+from graph_diagonal_probe_audit import graph_radius_bound, grouped_upper, polar_allowance, radius_from_probe
+from graph_lazy_diagonal_audit import DiagonalIndex
 from graph_frontier_audit import evaluate, sparse_page, sparse_signal, tail_amplification
+from graph_hierarchical_audit import HEAD, HeadBounds, RegionTree
+from graph_regional_audit import full_page, partition_regions, regional_page, region_upper
+from graph_residual_audit import compact_heat_diagonal
 from graph_numerics import Chebyshev, Krylov
 from graph_retrieval_adaptive_audit import (boundary, polynomial_page, polynomial_weights, row_norms,
                                             spectral_floor)
@@ -25,6 +31,93 @@ def cycle():
 
 
 class NumericsTest(unittest.TestCase):
+    def test_partial_diagonal_updates_packed_rows_and_region_maximum(self):
+        features = np.arange(200, dtype=float)[:, None]
+        roots = np.ones(200)
+        state = DiagonalIndex(features, roots)
+        affected = state.plan.order[:state.plan.ends[1]]
+        state.tighten(affected, np.full(len(affected), .5))
+        np.testing.assert_array_equal(state.packed[1], state.roots[state.plan.order])
+        self.assertEqual(state.plan.worst_error[0], .5)
+        self.assertEqual(state.plan.worst_error[1], 1.)
+        state.tighten(affected[:1], np.array([.8]))
+        self.assertEqual(state.roots[affected[0]], .5)
+
+    def test_positive_probe_and_polar_margin_bound_nonorthogonal_cache(self):
+        graph, lap = cycle()
+        eig, vec = np.linalg.eigh(lap)
+        columns = np.array([0, 2, 4, 6])
+        basis = vec[:, columns] * np.array([1.00001, .99998, 1.00002, 1.])
+        values = np.maximum(eig[columns], 0.)
+        features = basis * np.exp(-32 * values)
+        heat = expm(-64 * lap)
+        actual = heat - features @ features.T
+        self.assertLess(np.linalg.eigvalsh(actual).min(), 0.)
+        scale = graph_radius_bound(graph, vec[:, 0] ** 2)
+        allowance, _ = polar_allowance(sparse.csr_matrix(lap), basis, values, 1. + scale)
+        group = np.arange(len(lap)) % 5
+        diag, _ = grouped_upper(graph, group, scale, 'positive')
+        grouped_exact = (heat * (group[:, None] == group[None, :])).sum(axis=1)
+        np.testing.assert_array_less(grouped_exact, diag)
+        roots = radius_from_probe(diag, features, allowance)
+        seed = np.zeros(len(lap))
+        seed[[1, 6, 13]] = [.5, -.4, .8]
+        self.assertTrue(np.all(np.abs(actual @ seed) <= roots * (roots @ np.abs(seed))
+                               + allowance * np.linalg.norm(seed)))
+
+    def test_compact_diagonal_bounds_heat_remainder_for_sparse_seed(self):
+        graph, lap = cycle()
+        values, vectors = np.linalg.eigh(lap)
+        basis = vectors[:, :8]
+        features = basis * np.exp(-32 * values[:8])
+        diagonal, _ = compact_heat_diagonal(graph, features, 5e-10)
+        residual = expm(-64 * lap) - features @ features.T
+        self.assertTrue(np.all(np.diag(residual) <= diagonal**2))
+        seed = np.zeros(len(lap))
+        seed[[0, 3, 7]] = [.2, -.1, .6]
+        self.assertTrue(np.all(np.abs(residual @ seed) <= diagonal * (diagonal @ np.abs(seed))))
+
+    def test_sparse_surrogate_bounds_first_omitted_eigenvalue(self):
+        _, lap = cycle()
+        rank = 8
+        values = np.linalg.eigvalsh(lap)
+        shift = .5 * (values[rank - 1] + values[rank])
+        bound, stats = sparse_floor(sparse.csr_matrix(lap), shift, rank)
+        self.assertLess(bound, values[rank])
+        self.assertGreater(bound, values[rank - 1])
+        self.assertGreater(stats[-1], stats[-2])
+
+    def test_joint_region_bound_tracks_opposing_score_and_error(self):
+        features = np.array([[1.], [.5]])
+        sensitivity = np.array([0., 1.])
+        flat = partition_regions(features, sensitivity, 128)
+        tree = RegionTree(features, sensitivity, flat)
+        coeff = np.ones(1)
+        exact_upper = np.max(features @ coeff + .5 * sensitivity)
+        self.assertAlmostEqual(tree.upper('affine', coeff, .5, 0.)[0], exact_upper)
+        self.assertAlmostEqual(tree.upper('box-ball', coeff, .5, 0.)[0], 1.5)
+
+    def test_head_bound_preserves_tail_uncertainty(self):
+        rng = np.random.default_rng(1595)
+        features = rng.normal(size=(64, HEAD + 8))
+        sensitivity = rng.random(64)
+        flat = partition_regions(features, sensitivity, 16)
+        packed = features[flat.order], sensitivity[flat.order]
+        bounds = HeadBounds(flat, packed[0])
+        for coeff in rng.normal(size=(10, features.shape[1])):
+            radius = .2 * sensitivity
+            scores = features @ coeff
+            upper = bounds.upper(coeff, .2, 0.)
+            for j, bound in enumerate(upper):
+                self.assertGreaterEqual(bound, (scores + radius)[flat.nodes([j])].max())
+            page = full_page(features, sensitivity, np.arange(len(features)), coeff, .2, 0.)
+            reduced, _ = regional_page(features, sensitivity, flat, coeff, .2, 0., packed=packed,
+                                       regional_upper=upper, initial_regions=1)
+            if page is None:
+                self.assertIsNone(reduced)
+            else:
+                np.testing.assert_array_equal(np.sort(page), np.sort(reduced))
+
     def test_sparse_solvers_against_independent_exponential(self):
         graph, lap = cycle()
         seed = np.linspace(-.3, .8, len(lap))
@@ -138,6 +231,24 @@ class NumericsTest(unittest.TestCase):
                     result = evaluate(graph, graph.tocsc(), seed, time, method, amplification)
                     np.testing.assert_array_equal(np.sort(result.ids), expected)
                     self.assertTrue(result.certified)
+
+    def test_regional_bounds_prune_without_changing_the_certified_set(self):
+        features = np.zeros((240, 4))
+        features[:, 0] = np.repeat(np.arange(12.), 20)
+        features[-10:, 0] += .5
+        features[:, 1] = np.linspace(-1., 1., len(features))
+        coeff = np.array([1., -.02, 0., 0.])
+        sensitivity = np.linspace(.001, .003, len(features))
+        regions = partition_regions(features, sensitivity, 30)
+        bound = region_upper(regions, coeff, 1., 1e-9)
+        for i in range(len(bound)):
+            nodes = regions.nodes([i])
+            self.assertLessEqual((features[nodes] @ coeff + sensitivity[nodes]).max(), bound[i])
+        packed = features[regions.order], sensitivity[regions.order]
+        reference = full_page(features, sensitivity, np.arange(len(features)), coeff, 1., 1e-9)
+        actual, count = regional_page(features, sensitivity, regions, coeff, 1., 1e-9, packed=packed)
+        np.testing.assert_array_equal(np.sort(actual), np.sort(reference))
+        self.assertLess(count, len(features))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+yfcc 10000 world seconds / nnz 0.8058 154636
+yfcc spectrum seconds / dense Euler check ms / S upper / polar heat allowance 59.98329 40703.245 1.0000000000000084 1.1886758538064812e-08 polar diagnostics [7.749035332084227e-11, 1.3276319029444353e-13, 3.874517666117173e-11, 1.7670731538627537e-10, 7.749035332384463e-11]
+yfcc random-256-chebyshev seconds / degree / used groups / excess p50,p95 / singleton median residual 1.65942 47 256 [0.003234112, 0.005697616] 1.8e-08
+yfcc spectral-256-chebyshev seconds / degree / used groups / excess p50,p95 / singleton median residual 1.69794 47 256 [0.003166063, 0.005290166] 1.8e-08
+yfcc distance-two-256-chebyshev seconds / degree / used groups / excess p50,p95 / singleton median residual 1.77301 47 256 [0.003216212, 0.007691109] 1.8e-08
+yfcc distance-two-1024-chebyshev seconds / degree / used groups / excess p50,p95 / singleton median residual 6.85501 47 1024 [0.000695964, 0.001414829] 1.8e-08
+yfcc distance-two-1024-positive seconds / degree / used groups / excess p50,p95 / singleton median residual 14.08182 128 1024 [0.000695945, 0.001414809] 1.8e-08
+yfcc split calibration / held-out; untied 23 47 65 offline euler / singleton seconds excluding shared costs 28.90863509999963 55.07004589999997
+yfcc selected on calibration, ties favor Euler: euler
+yfcc euler calibration/heldout/total passes [21, 44, 65] heldout mean / all mean/P95 ms [5.355685, 5.951838, 78.757345]
+yfcc singleton calibration/heldout/total passes [21, 43, 64] heldout mean / all mean/P95 ms [5.578986, 6.104928, 78.897135]
+yfcc random-256-chebyshev calibration/heldout/total passes [0, 0, 0] heldout mean / all mean/P95 ms [11.995199, 12.523229, 79.531055]
+yfcc spectral-256-chebyshev calibration/heldout/total passes [0, 0, 0] heldout mean / all mean/P95 ms [12.013285, 12.52476, 80.26183]
+yfcc distance-two-256-chebyshev calibration/heldout/total passes [0, 0, 0] heldout mean / all mean/P95 ms [11.900225, 12.399651, 79.330105]
+yfcc distance-two-1024-chebyshev calibration/heldout/total passes [0, 0, 0] heldout mean / all mean/P95 ms [11.902313, 12.392568, 79.093865]
+yfcc distance-two-1024-positive calibration/heldout/total passes [0, 0, 0] heldout mean / all mean/P95 ms [11.88692, 12.41136, 79.256075]

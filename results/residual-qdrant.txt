@@ -1,0 +1,25 @@
+server {'title': 'qdrant - vector search engine', 'version': '1.20.3', 'commit': '0e7061a7ad2e0660ca7507ad154eb2e95e6f51c6'}
+rparis6k indexed / total vectors 6322 6322 collection load + indexing seconds 11.081
+rparis6k sidecar shared / euler / compact diagonal seconds [13.5332, 10.5195, 21.2577] diagonal degree 47 both sidecars same scoring-layout bytes 19820328
+rparis6k native raw annotated top-10 positive fraction 0.97571
+rparis6k heat raw annotated top-10 positive fraction 0.93571
+rparis6k 1 workers HNSW requests 210 wrong 0 mean/P95/P99 total ms [2.1759, 2.7576, 3.0314] mean rerank ms 0.0008 early 0 requests/s 442.61
+rparis6k 1 workers full-heat requests 210 wrong 0 mean/P95/P99 total ms [5.6234, 6.3842, 6.5046] mean rerank ms 3.2048 early 0 requests/s 175.65
+rparis6k 1 workers regional-euler requests 210 wrong 0 mean/P95/P99 total ms [4.4018, 6.7934, 7.4209] mean rerank ms 1.9808 early 105 requests/s 223.54
+rparis6k 1 workers regional-diagonal requests 210 wrong 0 mean/P95/P99 total ms [2.7367, 3.4321, 6.7885] mean rerank ms 0.4138 early 204 requests/s 357.15
+rparis6k 4 workers HNSW requests 210 wrong 0 mean/P95/P99 total ms [6.4256, 9.9825, 11.291] mean rerank ms 0.001 early 0 requests/s 583.58
+rparis6k 4 workers full-heat requests 210 wrong 0 mean/P95/P99 total ms [12.5685, 15.3948, 17.1225] mean rerank ms 9.2703 early 0 requests/s 311.82
+rparis6k 4 workers regional-euler requests 210 wrong 0 mean/P95/P99 total ms [10.5724, 22.3229, 26.5363] mean rerank ms 7.1259 early 105 requests/s 367.66
+rparis6k 4 workers regional-diagonal requests 210 wrong 0 mean/P95/P99 total ms [7.6138, 10.0339, 38.7792] mean rerank ms 2.8264 early 204 requests/s 502.34
+roxford5k indexed / total vectors 4993 4993 collection load + indexing seconds 8.154
+roxford5k sidecar shared / euler / compact diagonal seconds [9.7229, 6.3921, 13.0679] diagonal degree 47 both sidecars same scoring-layout bytes 15716376
+roxford5k native raw annotated top-10 positive fraction 0.73
+roxford5k heat raw annotated top-10 positive fraction 0.61714
+roxford5k 1 workers HNSW requests 210 wrong 0 mean/P95/P99 total ms [2.4281, 3.1348, 3.9165] mean rerank ms 0.001 early 0 requests/s 397.01
+roxford5k 1 workers full-heat requests 210 wrong 0 mean/P95/P99 total ms [5.3972, 6.4348, 6.994] mean rerank ms 2.6548 early 0 requests/s 182.71
+roxford5k 1 workers regional-euler requests 210 wrong 0 mean/P95/P99 total ms [3.0577, 6.0006, 6.8184] mean rerank ms 0.5594 early 192 requests/s 319.57
+roxford5k 1 workers regional-diagonal requests 210 wrong 0 mean/P95/P99 total ms [2.8537, 3.5102, 5.9802] mean rerank ms 0.3357 early 207 requests/s 342.75
+roxford5k 4 workers HNSW requests 210 wrong 0 mean/P95/P99 total ms [7.2417, 10.7319, 12.8284] mean rerank ms 0.0012 early 0 requests/s 529.17
+roxford5k 4 workers full-heat requests 210 wrong 0 mean/P95/P99 total ms [12.5942, 15.9252, 17.2196] mean rerank ms 8.5902 early 0 requests/s 309.53
+roxford5k 4 workers regional-euler requests 210 wrong 0 mean/P95/P99 total ms [8.4278, 31.4076, 50.4388] mean rerank ms 3.8164 early 192 requests/s 456.96
+roxford5k 4 workers regional-diagonal requests 210 wrong 0 mean/P95/P99 total ms [8.3335, 11.8809, 43.123] mean rerank ms 2.8549 early 207 requests/s 463.12

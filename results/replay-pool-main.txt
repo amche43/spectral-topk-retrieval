@@ -1,0 +1,19 @@
+pooled graph 11315 nodes 173654 nonzeros build seconds 3.696
+nodes / t / queries / repeats / replays 11315 16.0 32 5 7
+switch mean/p50/p95 ms [3.2302, 3.1966, 4.1456]
+budget mean/p50/p95 ms [3.9235, 3.435, 6.6067]
+zero replay counterfactual mean/p50/p95 ms [3.3131, 3.2574, 4.0694]
+replay cost averaged over all / triggered requests only ms 0.6104 2.7903
+budget minus switch by query (replay / no replay) ms [2.5456, 0.1747] wrong 0
+nodes / t / queries / repeats / replays 56575 16.0 32 5 8
+switch mean/p50/p95 ms [14.4116, 14.11, 17.7917]
+budget mean/p50/p95 ms [18.0301, 14.669, 31.6888]
+zero replay counterfactual mean/p50/p95 ms [14.2381, 14.2222, 17.0279]
+replay cost averaged over all / triggered requests only ms 3.792 15.1682
+budget minus switch by query (replay / no replay) ms [13.7442, 0.2433] wrong 0
+nodes / t / queries / repeats / replays 101835 16.0 32 5 10
+switch mean/p50/p95 ms [26.1614, 25.831, 32.9447]
+budget mean/p50/p95 ms [34.6041, 27.1838, 61.2958]
+zero replay counterfactual mean/p50/p95 ms [25.4414, 25.5247, 31.8388]
+replay cost averaged over all / triggered requests only ms 9.1627 29.3205
+budget minus switch by query (replay / no replay) ms [26.1828, 0.3791] wrong 0

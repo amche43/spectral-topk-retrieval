@@ -1,0 +1,10 @@
+roxford5k lowest correct raw / ideal symmetric accepted / rescued from current failures [70, 69, 5] current accepts 64 out of 70 median first omitted Ritz / median higher modes [0.1388572, 0.0]
+roxford5k energy-oracle correct raw / ideal symmetric accepted / rescued from current failures [70, 70, 6] current accepts 64 out of 70 median first omitted Ritz / median higher modes [0.0707756, 9.0]
+roxford5k boundary-oracle correct raw / ideal symmetric accepted / rescued from current failures [70, 70, 6] current accepts 64 out of 70 median first omitted Ritz / median higher modes [0.0, 15.0]
+roxford5k 384-modes correct raw / ideal symmetric accepted / rescued from current failures [70, 70, 6] current accepts 64 out of 70 median first omitted Ritz / median higher modes [0.3224312, 192.0]
+roxford5k failed queries true boundary gap (median) / error-to-gap ratio (median) [3.2774948292618646e-07, 5.154035808818991] verified lowest cutoff 0.13849469268367828
+rparis6k lowest correct raw / ideal symmetric accepted / rescued from current failures [70, 68, 33] current accepts 35 out of 70 median first omitted Ritz / median higher modes [0.0949502, 0.0]
+rparis6k energy-oracle correct raw / ideal symmetric accepted / rescued from current failures [70, 70, 35] current accepts 35 out of 70 median first omitted Ritz / median higher modes [0.0437795, 16.0]
+rparis6k boundary-oracle correct raw / ideal symmetric accepted / rescued from current failures [70, 70, 35] current accepts 35 out of 70 median first omitted Ritz / median higher modes [0.0048415, 33.0]
+rparis6k 384-modes correct raw / ideal symmetric accepted / rescued from current failures [70, 70, 35] current accepts 35 out of 70 median first omitted Ritz / median higher modes [0.2451598, 192.0]
+rparis6k failed queries true boundary gap (median) / error-to-gap ratio (median) [4.252818469919345e-05, 3.014372027100574] verified lowest cutoff 0.09456402417984379

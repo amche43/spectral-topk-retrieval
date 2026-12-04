@@ -1,0 +1,2 @@
+rparis6k without inertia: spectral seconds / diagonal+layout seconds / degree / coupling [2.75028, 21.62657, 47, 5.00034088760792e-10] process RSS / peak MiB [108.86, 151.43]
+rparis6k without inertia: accepted / wrong / queries 68 0 70

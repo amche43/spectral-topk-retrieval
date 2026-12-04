@@ -1,0 +1,6 @@
+pooled graph 11315 nodes 173654 nonzeros build seconds 3.564
+pooled world prep seconds / graph nnz / rows / queries 4.455 173654 11315 140
+pooled spectrum seconds 13.004
+pooled factor ms / residual verification ms / L nnz / computed residual / total error [1252.1802000001117, 6491.434100000333, 4295672.0, 2.358955229534778e-09, 2.6797104144396637e-06] tail cutoff 0.05193835898335116 whole sparse check ms 7906.768 process RSS / peak MiB [115.16, 502.93]
+pooled sensitivity and region layout seconds 34.422 process RSS / peak MiB [157.87, 502.93]
+pooled sparse-only built and checked / early / wrong 140 28 0

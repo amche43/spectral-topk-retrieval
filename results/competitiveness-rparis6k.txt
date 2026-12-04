@@ -1,0 +1,12 @@
+rparis6k world prep seconds / graph nnz / rows / queries 1.571 99144 6322 70
+rparis6k spectrum seconds / rank computed 2.586 193
+rparis6k rank 192 dense LDL / sensitivity / cache build ms [7177.299, 10271.882, 17471.666] dense matrix MiB 304.929 cut / pivot [0.09456402417986855, 0.002361238683559949] process RSS / peak MiB [104.4, 353.62]
+rparis6k offline regional layout ms / leaf count / extra cache modes 9.962 64 3
+rparis6k comparison spectrum seconds / rank computed 2.587 196
+rparis6k rank 195 dense LDL / sensitivity / cache build ms [7140.073, 10235.767, 17396.485] dense matrix MiB 304.929 cut / pivot [0.09592428374064997, 0.009345177142622906] process RSS / peak MiB [142.61, 394.87]
+rparis6k sparse cut / dense cut / signed-block comparison 0.09455989259814516 0.09456402417986855 same inertia factor ms / verify ms / factor nnz / residual / allowance-inclusive error [120.98340000011376, 478.8656999999148, 841125.0, 7.581302845344649e-09, 4.132581723384698e-06] process RSS / peak MiB [142.75, 394.87]
+rparis6k quality cosine and heat [medium and hard x mAP and Prec@10] % [[77.199, 98.143], [56.315, 89.143]] [[87.226, 94.429], [77.089, 91.143]]
+rparis6k full-192 mean / P95 / P99 latency ms [2.108, 4.2175, 4.4783] scored % / certified / target errors [100.0, 35, 0] online cache KiB 19016.89 paired savings against memory-matched full / grouped 95% interval ms [-0.0316, [-0.1315, 0.0307]]
+rparis6k region-192 mean / P95 / P99 latency ms [1.8668, 4.0409, 4.2392] scored % / certified / target errors [13.74, 35, 0] online cache KiB 19355.79 paired savings against memory-matched full / grouped 95% interval ms [0.2097, [0.0896, 0.2915]]
+rparis6k full-195 mean / P95 / P99 latency ms [2.0764, 4.1798, 4.4604] scored % / certified / target errors [100.0, 36, 0] online cache KiB 19313.26 paired savings against memory-matched full / grouped 95% interval ms [0.0, [0.0, 0.0]]
+rparis6k chebyshev mean / P95 / P99 latency ms [3.1449, 3.7251, 4.177] scored % / certified / target errors [0.0, 0, 0] online cache KiB 0.0 paired savings against memory-matched full / grouped 95% interval ms [-1.0685, [-1.8543, -0.2275]]

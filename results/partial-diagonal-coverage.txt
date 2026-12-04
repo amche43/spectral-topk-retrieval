@@ -1,0 +1,6 @@
+rparis6k rough 1024 / singleton / diagnostic seconds [4.05233, 21.37524, 0.0] degree 47 polar heat allowance 3.645664257703631e-09
+rparis6k calibration / held out 18 52
+rparis6k hindsight heldout union nodes / fraction / heldout passes 339 0.053622 51 local witness size p50/p95 including seeds [10.0, 12.5]
+roxford5k rough 1024 / singleton / diagnostic seconds [3.24513, 12.84702, 0.0] degree 47 polar heat allowance 3.3323858628470726e-09
+roxford5k calibration / held out 23 47
+roxford5k hindsight heldout union nodes / fraction / heldout passes 255 0.051072 46 local witness size p50/p95 including seeds [10.0, 11.75]

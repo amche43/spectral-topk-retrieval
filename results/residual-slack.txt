@@ -1,0 +1,28 @@
+rparis6k Euler and heat diagonal+pair build seconds [10.1072, 32.7068] cut / depth 0.09456402417986855 32 equivalent replacement diagonal bytes / optional pair bytes 50576 606912
+rparis6k raw correct 70 queries 70
+rparis6k actual-error accepted / old failures recovered / median radius-sum-to-gap on old failures [68, 33, 0.08022]
+rparis6k exact-cauchy accepted / old failures recovered / median radius-sum-to-gap on old failures [58, 23, 0.53871]
+rparis6k exact-cauchy-plus-slack accepted / old failures recovered / median radius-sum-to-gap on old failures [58, 23, 0.54039]
+rparis6k euler-no-slack accepted / old failures recovered / median radius-sum-to-gap on old failures [35, 0, 2.29196]
+rparis6k current accepted / old failures recovered / median radius-sum-to-gap on old failures [35, 0, 2.29269]
+rparis6k uniform-cut accepted / old failures recovered / median radius-sum-to-gap on old failures [0, 0, 45.18758]
+rparis6k ideal-heat-energy accepted / old failures recovered / median radius-sum-to-gap on old failures [68, 33, 0.12426]
+rparis6k heat-diagonal accepted / old failures recovered / median radius-sum-to-gap on old failures [68, 33, 0.1306]
+rparis6k heat-pairs accepted / old failures recovered / median radius-sum-to-gap on old failures [68, 33, 0.12642]
+rparis6k regional accepted / wrong 35 0 mean/P95/P99 ms [1.79638, 3.94461, 4.23184] mean added check / fallback ms [0.0, 1.65305] mean saved / grouped 95% interval ms [0.0, [0.0, 0.0]]
+rparis6k regional+diagonal accepted / wrong 68 0 mean/P95/P99 ms [0.32298, 0.64772, 4.24253] mean added check / fallback ms [0.06913, 0.10321] mean saved / grouped 95% interval ms [1.4734, [0.72699, 2.22651]]
+rparis6k regional+pairs accepted / wrong 68 0 mean/P95/P99 ms [0.35003, 0.84984, 4.36514] mean added check / fallback ms [0.09542, 0.1051] mean saved / grouped 95% interval ms [1.44636, [0.71276, 2.18952]]
+roxford5k Euler and heat diagonal+pair build seconds [6.3243, 20.3528] cut / depth 0.13849469268369857 32 equivalent replacement diagonal bytes / optional pair bytes 39944 479328
+roxford5k raw correct 70 queries 70
+roxford5k actual-error accepted / old failures recovered / median radius-sum-to-gap on old failures [69, 5, 0.11336]
+roxford5k exact-cauchy accepted / old failures recovered / median radius-sum-to-gap on old failures [66, 2, 1.42646]
+roxford5k exact-cauchy-plus-slack accepted / old failures recovered / median radius-sum-to-gap on old failures [66, 2, 1.47644]
+roxford5k euler-no-slack accepted / old failures recovered / median radius-sum-to-gap on old failures [64, 0, 3.28212]
+roxford5k current accepted / old failures recovered / median radius-sum-to-gap on old failures [64, 0, 3.30711]
+roxford5k uniform-cut accepted / old failures recovered / median radius-sum-to-gap on old failures [32, 0, 63.64445]
+roxford5k ideal-heat-energy accepted / old failures recovered / median radius-sum-to-gap on old failures [69, 5, 0.15283]
+roxford5k heat-diagonal accepted / old failures recovered / median radius-sum-to-gap on old failures [69, 5, 0.30517]
+roxford5k heat-pairs accepted / old failures recovered / median radius-sum-to-gap on old failures [69, 5, 0.28989]
+roxford5k regional accepted / wrong 64 0 mean/P95/P99 ms [0.42616, 3.38914, 3.7274] mean added check / fallback ms [0.0, 0.27793] mean saved / grouped 95% interval ms [0.0, [0.0, 0.0]]
+roxford5k regional+diagonal accepted / wrong 69 0 mean/P95/P99 ms [0.21315, 0.50197, 3.45685] mean added check / fallback ms [0.01657, 0.045] mean saved / grouped 95% interval ms [0.21301, [0.03957, 0.43881]]
+roxford5k regional+pairs accepted / wrong 69 0 mean/P95/P99 ms [0.21878, 0.53536, 3.45767] mean added check / fallback ms [0.02169, 0.04751] mean saved / grouped 95% interval ms [0.20738, [0.03441, 0.43326]]

@@ -1,0 +1,9 @@
+rparis6k 6322 world seconds / nnz 1.5316 99144
+rparis6k spectrum seconds / dense Euler check ms / S upper / polar heat allowance 9.9553 7211.0583 1.0000000000000084 3.645664257703631e-09 polar diagnostics [2.317500435036794e-11, 1.28157402690846e-13, 1.1587502175251106e-11, 4.878889458357406e-11, 2.3175004350636478e-11]
+rparis6k far-pairs unmatched in sparse matching 2946
+rparis6k far-pairs-3161-chebyshev seconds / degree / used groups / excess p50,p95 / singleton median residual 12.84811 47 3161 [8.378e-06, 0.000238386] 8.63e-07
+rparis6k split calibration / held-out; untied 18 52 70 offline euler / singleton seconds excluding shared costs 10.327835799999775 21.43818889999966
+rparis6k selected on calibration, ties favor Euler: singleton
+rparis6k euler calibration/heldout/total passes [9, 26, 35] heldout mean / all mean/P95 ms [1.912881, 1.906925, 4.35404]
+rparis6k singleton calibration/heldout/total passes [17, 51, 68] heldout mean / all mean/P95 ms [0.241192, 0.274507, 0.5394]
+rparis6k far-pairs-3161-chebyshev calibration/heldout/total passes [15, 41, 56] heldout mean / all mean/P95 ms [0.932688, 0.895937, 4.19239]

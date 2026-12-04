@@ -1,0 +1,12 @@
+roxford5k test photos / eligible cohorts / held-out query ids unique 69 11 True rough/full offline seconds [3.29905, 12.90735]
+roxford5k warm donors / related rows and sec / unrelated rows and sec / matched rows per fold-cohort mean [3.13636, 25.0, 0.06882, 44.95455, 0.11117, 23.86364]
+roxford5k cold accepted / wrong / mean and P95 ms / cold paired difference 95% pp 15 0 [2.33497, 3.78862] [0.0, 0.0]
+roxford5k related accepted / wrong / mean and P95 ms / cold paired difference 95% pp 53 0 [0.88496, 3.48288] [37.139, 74.242]
+roxford5k unrelated accepted / wrong / mean and P95 ms / cold paired difference 95% pp 16 0 [2.3234, 3.77516] [0.0, 4.348]
+roxford5k matched-related accepted / wrong / mean and P95 ms / cold paired difference 95% pp 48 0 [1.09771, 3.6267] [28.947, 67.647]
+roxford5k matched-unrelated accepted / wrong / mean and P95 ms / cold paired difference 95% pp 15 0 [2.28544, 3.60932] [0.0, 0.0]
+roxford5k full accepted / wrong / mean and P95 ms / cold paired difference 95% pp 68 0 [0.28482, 0.55242] [61.111, 92.982]
+roxford5k related future seed coverage 191 450
+roxford5k unrelated future seed coverage 3 450
+roxford5k interleaved accepted / total / wrong / refined / startup+queries+updates seconds and P95 ms 47 70 0 343 4.13459 3.88134
+roxford5k random accepted / total / wrong / refined / startup+queries+updates seconds and P95 ms 45 70 0 348 4.17197 4.26282

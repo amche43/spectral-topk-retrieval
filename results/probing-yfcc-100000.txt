@@ -1,0 +1,4 @@
+yfcc 100000 world seconds / nnz 71.2225 1308746
+100k reference diagonal sample seconds and peak 13.0618 [221.75, 462.39]
+100k random 256 partition / propagation seconds [0.0027, 27.78403] degree 47 sample true median / excess median / excess p95 [3.464e-05, 0.00334521, 0.00552187] working set / peak MiB [225.4, 462.39]
+100k distance-two 256 partition / propagation seconds [1.00536, 27.45927] degree 47 sample true median / excess median / excess p95 [3.464e-05, 0.0032176, 0.00553194] working set / peak MiB [224.74, 462.39]

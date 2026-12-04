@@ -1,0 +1,7 @@
+YFCC 100000 graph build seconds / nonzeros / connected components / isolates 70.6438 1308746 1777 1609 process working set / peak MiB [168.36, 461.59]
+YFCC 100000 reference seconds / median exact cosine seed ms 5.5119 3.8165
+YFCC 100000 untied reference pages / total; minimum top10 gap; independent max error 46 48 0.0 3.6931395441808235e-14
+YFCC 100000 spectral cache not built, dense single-matrix bytes 80000000000
+YFCC 100000 full-heat early / wrong untied / wrong scores / requests 0 0 0 48 mean/P95/P99 ms [121.75901, 112.15031, 1039.74562] process working set / peak MiB [282.4, 461.59]
+YFCC 100000 profiled diagonal rows / seconds / linear block estimate seconds 128 13.1938 10307.7 minimum sampled diagonal -2.264620897613578e-09 RSS / peak MiB [282.4, 477.73]
+YFCC 100000 matrix-free Ritz pilot TimeoutError matvecs / seconds 1314 60.3039

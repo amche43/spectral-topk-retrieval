@@ -1,0 +1,16 @@
+rparis6k 6322 world seconds / nnz 1.5569 99144
+rparis6k spectrum seconds / dense Euler check ms / S upper / polar heat allowance 9.75398 7075.3987 1.0000000000000084 3.645664257703631e-09 polar diagnostics [2.317500435036794e-11, 1.28157402690846e-13, 1.1587502175251106e-11, 4.878889458357406e-11, 2.3175004350636478e-11]
+rparis6k random-256-chebyshev seconds / degree / used groups / excess p50,p95 / singleton median residual 1.0477 47 256 [0.001398414, 0.009600638] 8.63e-07
+rparis6k spectral-256-chebyshev seconds / degree / used groups / excess p50,p95 / singleton median residual 1.03111 47 256 [0.001299529, 0.007264246] 8.63e-07
+rparis6k distance-two-256-chebyshev seconds / degree / used groups / excess p50,p95 / singleton median residual 1.10135 47 256 [0.001284955, 0.006792136] 8.63e-07
+rparis6k distance-two-1024-chebyshev seconds / degree / used groups / excess p50,p95 / singleton median residual 4.24617 47 1024 [0.000136904, 0.001786025] 8.63e-07
+rparis6k distance-two-1024-positive seconds / degree / used groups / excess p50,p95 / singleton median residual 8.65875 128 1024 [0.000136888, 0.001786011] 8.63e-07
+rparis6k split calibration / held-out; untied 18 52 70 offline euler / singleton seconds excluding shared costs 10.371803699999873 21.647696400000314
+rparis6k selected on calibration, ties favor Euler: singleton
+rparis6k euler calibration/heldout/total passes [9, 26, 35] heldout mean / all mean/P95 ms [1.867801, 1.875897, 4.132045]
+rparis6k singleton calibration/heldout/total passes [17, 51, 68] heldout mean / all mean/P95 ms [0.272158, 0.296498, 0.442855]
+rparis6k random-256-chebyshev calibration/heldout/total passes [0, 0, 0] heldout mean / all mean/P95 ms [3.75904, 3.675906, 4.58869]
+rparis6k spectral-256-chebyshev calibration/heldout/total passes [0, 0, 0] heldout mean / all mean/P95 ms [3.715751, 3.65912, 4.50371]
+rparis6k distance-two-256-chebyshev calibration/heldout/total passes [0, 0, 0] heldout mean / all mean/P95 ms [3.680954, 3.61904, 4.57369]
+rparis6k distance-two-1024-chebyshev calibration/heldout/total passes [9, 6, 15] heldout mean / all mean/P95 ms [3.135313, 2.797426, 4.25041]
+rparis6k distance-two-1024-positive calibration/heldout/total passes [9, 6, 15] heldout mean / all mean/P95 ms [3.117758, 2.799625, 4.31289]

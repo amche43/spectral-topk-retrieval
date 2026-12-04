@@ -1,0 +1,14 @@
+MNIST image graph 60000 nodes 713240 nonzeros descriptor and graph seconds 1.502
+query set heldout
+nodes / t / queries / repeats / replays 60000 4.0 32 7 1
+switch mean/p50/p95 ms [6.3027, 6.9028, 8.9996]
+budget mean/p50/p95 ms [6.6093, 7.0327, 9.213]
+zero replay counterfactual mean/p50/p95 ms [6.3882, 7.0327, 8.922]
+replay cost averaged over all / triggered requests only ms 0.2211 7.0755
+budget minus switch by query (replay / no replay) ms [6.7075, 0.1001] wrong 0
+nodes / t / queries / repeats / replays 60000 16.0 32 7 2
+switch mean/p50/p95 ms [16.6077, 16.6901, 19.1801]
+budget mean/p50/p95 ms [17.2884, 16.9691, 20.2457]
+zero replay counterfactual mean/p50/p95 ms [16.5222, 16.7684, 19.5888]
+replay cost averaged over all / triggered requests only ms 0.7662 12.2593
+budget minus switch by query (replay / no replay) ms [9.1427, 0.1166] wrong 0

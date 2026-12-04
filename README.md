@@ -1,12 +1,12 @@
-# 基于谱残差核验的图像检索加速
+# 图扩散检索的区域谱残差核验
 
-Accelerating Image Retrieval via Spectral Residual Verification
+Regional Spectral Residual Certification for Graph Diffusion Retrieval
 
-面向固定图库的图热扩散重排原型。先用离线移位逆得到低频谱缓存，再用逐图残差上界核验前十集合。名单内的最低分下界大于名单外的最高分上界时直接返回，其余查询走切比雪夫回退。
+面向固定图库的图热扩散重排原型。使用逐图残差和区域上界核验完整扩散前十，查询相关的对角证书减少回退。名单内外区间严格分离时直接返回，其余走切比雪夫回退。回退后可精算少量节点系数供后续查询复用。
 
 [中文论文 PDF](paper/thesis.pdf) · [LaTeX 源码](paper/main.tex) · [实验原始记录](results/) · [复现和数据来源](REPRODUCIBILITY.md)
 
-## 核心结果
+## 逐图基线
 
 Revisited Oxford 与 Revisited Paris 各 70 条查询，192 维缓存，固定扩散时间为 64。逐图界与统一界使用同一离线信息。
 
@@ -30,6 +30,12 @@ Revisited Oxford 与 Revisited Paris 各 70 条查询，192 维缓存，固定�
 ## 自适应传播补测
 
 沿当前有信号的图节点传播，活跃边变多时切换到全图稀疏矩阵乘法。短程路径也可以丢弃影响较小的传播量，用剩余误差界确定前十。六万张 MNIST 实图的短程重排从 7.796 ms 降至 6.549 ms，32 条查询的前十集合均与参考一致。更小图库和更长扩散的收益较弱。完整对照与数据说明见 [补充实验报告](FRONTIER_EXPERIMENT.md)。
+
+## 区域、对角证书与按需构建
+
+[区域核验](REGIONAL_EXPERIMENT.md) 与 [同内存预算对照](COMPETITIVENESS_EXPERIMENT.md) 在同一 192 维缓存下衡量整块排除和回退的作用。[对角证书](RESIDUAL_DIAGONAL_EXPERIMENT.md) 在巴黎将直接放行从 35/70 提升到 68/70，Qdrant 单并发请求均值从 4.40 ms 降到 2.74 ms。两套区域证书该轮使用相同索引内存。
+
+[因果回放](CAUSAL_DIAGONAL_EXPERIMENT.md) 中两库分别实际精算 337 和 347 个节点，重复访问时达到全量构建的放行数。[不同照片验证](VIEW_TRANSFER_EXPERIMENT.md) 中，以同组的其他照片预热，两库均放行 53 条从未提交给该索引的查询照片。测量区分预热成本、测试时延和粗索引冷启动。十万图构建已核查部分步骤，完整认证系统仍待实测。
 
 ## 快速运行
 

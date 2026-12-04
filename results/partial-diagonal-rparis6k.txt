@@ -1,0 +1,17 @@
+rparis6k rough 1024 / singleton / diagnostic seconds [4.2615, 22.20655, 33.17987] degree 47 polar heat allowance 3.645664257703631e-09
+rparis6k calibration / held out 18 52
+rparis6k 256 median/p95 heat / abs residual / abs signed residual / singleton square [[0.0012849257, 1.11463e-06, 3.8855e-07, 8.6293e-07], [0.00679210518, 1.211708e-05, 6.32998e-06, 3.517304e-05]] negative signed interference 3389 ideal abs surcharge passes total / held out 65 49 signed plus abs surcharge passes 65
+rparis6k 1024 median/p95 heat / abs residual / abs signed residual / singleton square [[0.0001368889, 1.3496e-07, 7.292e-08, 8.6293e-07], [0.00178601042, 2.28947e-06, 1.70069e-06, 3.517304e-05]] negative signed interference 3208 ideal abs surcharge passes total / held out 67 50 signed plus abs surcharge passes 66
+rparis6k baseline coarse / singleton passes 15 68 calibration voting nonzeros 112
+rparis6k budget / partial build extra s / fraction 316 1.16824 0.05 heldout per-query optimistic cap (free precise seeds) / oracle-calibrated / coarse-calibrated / random 51 17 11 6 calibration passed 17
+rparis6k budget / partial build extra s / fraction 632 2.13821 0.1 heldout per-query optimistic cap (free precise seeds) / oracle-calibrated / coarse-calibrated / random 51 22 21 6 calibration passed 17
+rparis6k coarse-only selection 20% actual partial propagation seconds 4.29111
+rparis6k budget / partial build extra s / fraction 1264 4.21485 0.2 heldout per-query optimistic cap (free precise seeds) / oracle-calibrated / coarse-calibrated / random 51 23 23 9 calibration passed 17
+rparis6k budget / partial build extra s / fraction 3161 10.62022 0.5 heldout per-query optimistic cap (free precise seeds) / oracle-calibrated / coarse-calibrated / random 51 32 32 20 calibration passed 17
+rparis6k rough heldout verified / wrong / mean / P95 ms 6 0 3.07865 4.03965
+rparis6k singleton heldout verified / wrong / mean / P95 ms 51 0 0.24492 0.43115
+rparis6k cal-5 heldout verified / wrong / mean / P95 ms 17 0 2.39733 3.99382
+rparis6k cal-10 heldout verified / wrong / mean / P95 ms 22 0 2.06681 4.01255
+rparis6k cal-20 heldout verified / wrong / mean / P95 ms 23 0 1.99252 3.92877
+rparis6k coarse-only-20 heldout verified / wrong / mean / P95 ms 23 0 2.02676 4.10313
+rparis6k cal-50 heldout verified / wrong / mean / P95 ms 32 0 1.46541 4.09135

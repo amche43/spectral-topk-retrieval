@@ -1,0 +1,12 @@
+MNIST image graph 60000 nodes 713240 nonzeros descriptor and graph seconds 1.468
+query set heldout
+budget sweep nodes / t / queries / repeats 60000 4.0 32 5
+budget fraction 0.0 mean/p50/p95 ms [7.1696, 7.6732, 10.0793] replays 0 paired mean difference / 95% interval ms 0.0 [0.0, 0.0] wrong 0
+budget fraction 0.025 mean/p50/p95 ms [7.1033, 7.7581, 9.6884] replays 0 paired mean difference / 95% interval ms -0.0663 [-0.2407, 0.105] wrong 0
+budget fraction 0.05 mean/p50/p95 ms [7.3175, 7.7055, 10.9316] replays 1 paired mean difference / 95% interval ms 0.148 [-0.2861, 0.8484] wrong 0
+budget fraction 0.1 mean/p50/p95 ms [7.2502, 7.6815, 10.1687] replays 1 paired mean difference / 95% interval ms 0.0806 [-0.3601, 0.676] wrong 0
+budget sweep nodes / t / queries / repeats 60000 16.0 32 5
+budget fraction 0.0 mean/p50/p95 ms [18.5407, 18.4832, 21.9667] replays 0 paired mean difference / 95% interval ms 0.0 [0.0, 0.0] wrong 0
+budget fraction 0.025 mean/p50/p95 ms [18.6717, 18.6985, 22.1139] replays 0 paired mean difference / 95% interval ms 0.131 [-0.0237, 0.2911] wrong 0
+budget fraction 0.05 mean/p50/p95 ms [18.6734, 18.5642, 22.398] replays 0 paired mean difference / 95% interval ms 0.1328 [-0.1574, 0.4871] wrong 0
+budget fraction 0.1 mean/p50/p95 ms [19.672, 18.6382, 26.3822] replays 2 paired mean difference / 95% interval ms 1.1314 [-0.0025, 2.7518] wrong 0

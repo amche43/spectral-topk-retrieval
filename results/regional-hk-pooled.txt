@@ -1,0 +1,13 @@
+pooled graph 11315 nodes 173654 nonzeros build seconds 3.641
+local heat nodes / t / queries / repeats 11315 4.0 32 3
+chebyshev mean / p50 / p95 ms [1.5094, 1.5061, 1.8694] median edges 1389232 certified 32 wrong 0
+switch mean / p50 / p95 ms [1.8062, 1.8207, 2.3395] median edges 370446 certified 32 wrong 0
+hk-relax-1e-3 mean / p50 / p95 ms [0.8356, 0.4249, 2.1944] median edges 56427 certified 23 wrong 0
+hk-relax-1e-4 mean / p50 / p95 ms [0.6542, 0.4561, 1.4025] median edges 70101 certified 31 wrong 0
+hk-no-drop mean / p50 / p95 ms [3.2434, 3.0585, 5.3463] median edges 834818 certified 32 wrong 0
+local heat nodes / t / queries / repeats 11315 16.0 32 3
+chebyshev mean / p50 / p95 ms [2.9995, 2.9318, 3.781] median edges 2778464 certified 32 wrong 0
+switch mean / p50 / p95 ms [3.4314, 3.3919, 3.9756] median edges 1748733 certified 32 wrong 0
+hk-relax-1e-3 mean / p50 / p95 ms [4.0934, 3.9511, 7.4088] median edges 2870484 certified 13 wrong 0
+hk-relax-1e-4 mean / p50 / p95 ms [5.1453, 4.8193, 9.843] median edges 1122925 certified 29 wrong 0
+hk-no-drop mean / p50 / p95 ms [14.3003, 14.3249, 17.344] median edges 4180041 certified 32 wrong 0

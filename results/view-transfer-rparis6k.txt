@@ -1,0 +1,12 @@
+rparis6k test photos / eligible cohorts / held-out query ids unique 70 11 True rough/full offline seconds [4.21937, 21.75316]
+rparis6k warm donors / related rows and sec / unrelated rows and sec / matched rows per fold-cohort mean [3.18182, 22.77273, 0.07866, 41.13636, 0.13412, 22.18182]
+rparis6k cold accepted / wrong / mean and P95 ms / cold paired difference 95% pp 15 0 [2.79408, 3.98579] [0.0, 0.0]
+rparis6k related accepted / wrong / mean and P95 ms / cold paired difference 95% pp 53 0 [1.07456, 4.08888] [34.375, 70.312]
+rparis6k unrelated accepted / wrong / mean and P95 ms / cold paired difference 95% pp 15 0 [2.80541, 4.12572] [0.0, 0.0]
+rparis6k matched-related accepted / wrong / mean and P95 ms / cold paired difference 95% pp 50 0 [1.20166, 4.06564] [28.358, 68.421]
+rparis6k matched-unrelated accepted / wrong / mean and P95 ms / cold paired difference 95% pp 15 0 [2.79425, 4.08761] [0.0, 0.0]
+rparis6k full accepted / wrong / mean and P95 ms / cold paired difference 95% pp 68 0 [0.31977, 0.53172] [57.377, 89.873]
+rparis6k related future seed coverage 167 567
+rparis6k unrelated future seed coverage 0 567
+rparis6k interleaved accepted / total / wrong / refined / startup+queries+updates seconds and P95 ms 45 70 0 339 5.3036 4.23193
+rparis6k random accepted / total / wrong / refined / startup+queries+updates seconds and P95 ms 44 70 0 357 5.34568 4.13158

@@ -1,0 +1,12 @@
+mnist world prep seconds / graph nnz / rows / queries 1.085 176332 10000 100
+mnist spectrum seconds / rank computed 21.598 193
+mnist rank 192 dense LDL / sensitivity / cache build ms [49411.567, 34106.424, 83562.816] dense matrix MiB 762.939 cut / pivot [0.31378357976656795, 0.027019402833566766] process RSS / peak MiB [131.45, 720.58]
+mnist offline regional layout ms / leaf count / extra cache modes 19.61 128 4
+mnist comparison spectrum seconds / rank computed 22.384 197
+mnist rank 196 dense LDL / sensitivity / cache build ms [49913.167, 31162.782, 81123.04] dense matrix MiB 762.939 cut / pivot [0.3175724858015232, 0.056700093497975126] process RSS / peak MiB [192.23, 788.2]
+mnist sparse cut / dense cut / signed-block comparison 0.3137773594502001 0.31378357976656795 same inertia factor ms / verify ms / factor nnz / residual / allowance-inclusive error [667.4259999999776, 3415.4778000001897, 3679919.0, 8.060813741192641e-08, 6.22131636790904e-06] process RSS / peak MiB [192.71, 788.2]
+mnist quality cosine and heat [medium and hard x mAP and Prec@10] % [[43.823, 89.9], [43.823, 89.9]] [[74.266, 90.3], [74.266, 90.3]]
+mnist full-192 mean / P95 / P99 latency ms [0.6623, 0.9345, 1.2111] scored % / certified / target errors [100.0, 100, 0] online cache KiB 30079.62 paired savings against memory-matched full / grouped 95% interval ms [-0.0035, [-0.0153, 0.0069]]
+mnist region-192 mean / P95 / P99 latency ms [0.3954, 0.9983, 1.3755] scored % / certified / target errors [19.915, 100, 0] online cache KiB 30736.76 paired savings against memory-matched full / grouped 95% interval ms [0.2634, [0.1371, 0.3458]]
+mnist full-196 mean / P95 / P99 latency ms [0.6588, 0.9023, 1.0768] scored % / certified / target errors [100.0, 100, 0] online cache KiB 30704.66 paired savings against memory-matched full / grouped 95% interval ms [0.0, [0.0, 0.0]]
+mnist chebyshev mean / P95 / P99 latency ms [6.4425, 7.2396, 7.6602] scored % / certified / target errors [0.0, 0, 0] online cache KiB 0.0 paired savings against memory-matched full / grouped 95% interval ms [-5.7837, [-5.8744, -5.6916]]
